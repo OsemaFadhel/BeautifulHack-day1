@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Video: come funziona - Cum Cura</title>
+  <meta name="theme-color" content="#0066cc">
+  <link rel="manifest" href="../../app/manifest.webmanifest">
+  <link rel="icon" href="../../app/icone/icona.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../app/font/titillium.css">
+  <link rel="stylesheet" href="../../app/style.css">
+  <style>
+    /* Il video e' un'animazione in sette scene: figure stilizzate, stile istituzionale, didascalie sempre leggibili */
+    .player { display: block; width: 100%; max-width: 56rem; margin: 1rem auto; border-radius: 12px; background: #000; box-shadow: 0 8px 32px rgba(0,0,0,0.25); aspect-ratio: 16 / 9; }
+    .video { background: #17324d; border-radius: 12px; overflow: hidden; position: relative; aspect-ratio: 16 / 9; max-width: 56rem; margin: 1rem auto; box-shadow: 0 8px 32px rgba(0,0,0,0.25); }
+    .scena { position: absolute; inset: 0; opacity: 0; transition: opacity 0.6s; pointer-events: none; display: flex; flex-direction: column; }
+    .scena.attiva { opacity: 1; pointer-events: auto; }
+    .scena svg { width: 100%; flex: 1 1 auto; min-height: 0; display: block; }
+    .didascalia {
+      flex: 0 0 25%; display: flex; align-items: center; justify-content: center; margin: 0; padding: 0.4rem 1rem;
+      background: #17324d; color: #fff; font-size: 1rem; line-height: 1.3; font-weight: 600; text-align: center;
+    }
+    @media (min-width: 48rem) { .didascalia { font-size: 1.35rem; padding: 0.5rem 2rem; } }
+    .controlli { max-width: 56rem; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+    .barra-avanzamento { flex: 1 1 12rem; height: 0.6rem; background: var(--bordo-chiaro); border-radius: 0.3rem; overflow: hidden; min-width: 8rem; }
+    .barra-avanzamento > div { height: 100%; width: 0; background: var(--primario); transition: width 0.25s linear; }
+    .scene-elenco { max-width: 56rem; margin: 1.5rem auto 0; }
+    .scene-elenco button { width: 100%; text-align: left; }
+    /* Animazioni: entrano con l'attivazione della scena */
+    .scena.attiva .sale { animation: sale 0.7s ease-out both; }
+    .scena.attiva .sale-2 { animation: sale 0.7s ease-out 0.5s both; }
+    .scena.attiva .sale-3 { animation: sale 0.7s ease-out 1s both; }
+    .scena.attiva .sale-4 { animation: sale 0.7s ease-out 1.5s both; }
+    .scena.attiva .sale-5 { animation: sale 0.7s ease-out 2.2s both; }
+    .scena.attiva .sale-6 { animation: sale 0.7s ease-out 3s both; }
+    .scena.attiva .pulsa { animation: pulsa 1.6s ease-in-out 1.2s infinite; transform-origin: center; transform-box: fill-box; }
+    .scena.attiva .scrive { animation: scrive 2.4s steps(9) 0.8s both; }
+    .scena.attiva .cammina { animation: cammina 3s ease-in-out 0.3s both; }
+    .scena.attiva .appare { animation: appare 0.5s ease-out both; }
+    .scena.attiva .appare-2 { animation: appare 0.5s ease-out 0.9s both; }
+    .scena.attiva .appare-3 { animation: appare 0.5s ease-out 1.8s both; }
+    .scena.attiva .appare-4 { animation: appare 0.5s ease-out 2.7s both; }
+    .scena.attiva .linea-cresce { animation: linea 2.6s ease-out 0.6s both; }
+    @keyframes sale { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes appare { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: scale(1); } }
+    @keyframes pulsa { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+    @keyframes scrive { from { width: 0; } to { width: 150px; } }
+    @keyframes cammina { from { transform: translateX(-120px); } to { transform: translateX(0); } }
+    @keyframes linea { from { stroke-dashoffset: 1000; } to { stroke-dashoffset: 0; } }
+    .appare, .appare-2, .appare-3, .appare-4 { transform-origin: center; transform-box: fill-box; }
+    @media (prefers-reduced-motion: reduce) {
+      .scena.attiva * { animation: none !important; }
+    }
+    /* Modalita' di registrazione: solo il riquadro video, senza interfaccia */
+    body.pieno { margin: 0; padding: 0; overflow: hidden; background: #000; }
+    body.pieno header, body.pieno footer, body.pieno .salta, body.pieno h1, body.pieno h2, body.pieno .intro, body.pieno .nota, body.pieno .player, body.pieno .controlli, body.pieno .scene-elenco { display: none !important; }
+    body.pieno main, body.pieno .contenitore { padding: 0; margin: 0; max-width: none; }
+    body.pieno .video { position: fixed; inset: 0; max-width: none; margin: 0; border-radius: 0; box-shadow: none; aspect-ratio: auto; }
+    body.pieno .scena { transition: none; }
+    body.pieno .didascalia { font-size: 2rem; padding: 0.5rem 4rem; }
+  </style>
+</head>
+<body>
+  <a class="salta" href="#contenuto">Vai al contenuto principale</a>
+  <header>
+    <div class="it-header-slim">
+      <div class="contenitore">
+        <span class="etichetta-proto">Prototipo non commerciale · Beautiful Hack 2026</span>
+        <ul class="strumenti"><li><a href="../../app/informazioni.html">Come funziona</a></li><li><a href="../../app/index.html">Torna alla ricerca</a></li></ul>
+      </div>
+    </div>
+    <div class="it-header-center">
+      <div class="contenitore">
+        <a href="../../app/index.html" class="marchio">
+          <svg class="logo" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+            <rect x="2" y="2" width="44" height="44" rx="12" fill="#fff"/>
+            <circle cx="24" cy="24" r="13" fill="none" stroke="#0066cc" stroke-width="4"/>
+            <path d="M16.5 24.5 22 30 32 18.5" fill="none" stroke="#0066cc" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span><span class="nome">Cum Cura</span><span class="tagline">La salute, insieme · il video: cosa fa e quando serve</span></span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenuto" class="contenuto" tabindex="-1">
+    <div class="contenitore">
+      <h1>Come funziona, in due minuti</h1>
+      <p class="intro">Il video con la voce narrante. Più sotto trovi la stessa storia come animazione senza audio, con le didascalie e l'elenco delle scene.</p>
+
+      <video id="player" class="player" controls preload="metadata" playsinline poster="anteprima.jpg" aria-label="Video esplicativo con voce narrante">
+        <source src="cum-cura.mp4" type="video/mp4">
+        <p>Il tuo browser non riproduce il video. <a href="cum-cura.mp4">Scarica il file MP4</a>.</p>
+      </video>
+
+      <h2 id="animazione">La stessa storia, senza audio</h2>
+      <p class="nota">Sette scene con le didascalie. Premi Avvia, oppure scorri le scene con i pulsanti.</p>
+
+      <div class="video" id="video" aria-label="Animazione senza audio" role="group">
+        <!-- Scena 1: la persona e l'attesa -->
+        <div style="background:#17324d" class="scena attiva" data-durata="9000">
+          <svg viewBox="0 0 1280 720" aria-hidden="true">
+            <rect width="1280" height="720" fill="#17324d"/>
+            <g class="sale">
+              <circle cx="400" cy="300" r="60" fill="#f5d0b5"/>
+              <rect x="320" y="370" width="160" height="200" rx="50" fill="#0066cc"/>
+              <rect x="460" y="420" width="90" height="130" rx="12" fill="#fbfcfe" transform="rotate(-12 505 485)"/>
+              <rect x="472" y="440" width="66" height="8" rx="4" fill="#0066cc" transform="rotate(-12 505 485)"/>
+              <rect x="472" y="458" width="48" height="8" rx="4" fill="#c5c7c9" transform="rotate(-12 505 485)"/>
+            </g>
+            <g class="sale-2">
+              <text x="640" y="250" fill="#fff" font-family="Titillium Web, Tahoma, sans-serif" font-size="64" font-weight="700">Una nuova terapia</text>
+              <text x="640" y="330" fill="#fff" font-family="Titillium Web, Tahoma, sans-serif" font-size="64" font-weight="700">è stata approvata.</text>
+            </g>
+            <g class="sale-4">
+              <text x="640" y="440" fill="#9fd0ff" font-family="Titillium Web, Tahoma, sans-serif" font-size="46">Ma quando arriva davvero</text>
+              <text x="640" y="500" fill="#9fd0ff" font-family="Titillium Web, Tahoma, sans-serif" font-size="46">alla persona che la aspetta?</text>
+            </g>
+          </svg>
+          <p class="didascalia">Una terapia approvata non è ancora una terapia che puoi ricevere. In mezzo passano mesi, a volte anni.</p>
+        </div>
+
+        <!-- Scena 2: quattro tappe, quattro uffici -->
+        <div style="background:#f5f8fc" class="scena" data-durata="12000">
+          <svg viewBox="0 0 1280 720" aria-hidden="true">
+            <rect width="1280" height="720" fill="#f5f8fc"/>
+            <path class="linea-cresce" d="M160 400 H1120" stroke="#008758" stroke-width="10" stroke-linecap="round" fill="none" stroke-dasharray="1000" stroke-dashoffset="1000"/>
+            <g class="appare">
+              <circle cx="200" cy="400" r="56" fill="#0066cc"/><text x="200" y="418" text-anchor="middle" fill="#fff" font-family="Titillium Web, Tahoma, sans-serif" font-size="52" font-weight="700">1</text>
+              <rect x="120" y="170" width="160" height="130" rx="8" fill="#fff" stroke="#0066cc" stroke-width="4"/><rect x="140" y="200" width="120" height="14" rx="4" fill="#c5c7c9"/><rect x="140" y="230" width="90" height="14" rx="4" fill="#c5c7c9"/>
+              <text x="200" y="500" text-anchor="middle" fill="#17324d" font-family="Titillium Web, Tahoma, sans-serif" font-size="30" font-weight="700">Europa</text>
+            </g>
+            <g class="appare-2">
+              <circle cx="493" cy="400" r="56" fill="#0066cc"/><text x="493" y="418" text-anchor="middle" fill="#fff" font-family="Titillium Web, Tahoma, sans-serif" font-size="52" font-weight="700">2</text>
+              <rect x="413" y="170" width="160" height="130" rx="8" fill="#fff" stroke="#0066cc" stroke-width="4"/><rect x="433" y="200" width="120" height="14" rx="4" fill="#c5c7c9"/><rect x="433" y="230" width="90" height="14" rx="4" fill="#c5c7c9"/>
+              <text x="493" y="500" text-anchor="middle" fill="#17324d" font-family="Titillium Web, Tahoma, sans-serif" font-size="30" font-weight="700">Italia</text>
+            </g>
+            <g class="appare-3">
+              <circle cx="786" cy="400" r="56" fill="#0066cc"/><text x="786" y="418" text-anchor="middle" fill="#fff" font-family="Titillium Web, Tahoma, sans-serif" font-size="52" font-weight="700">3</text>
+              <rect x="706" y="170" width="160" height="130" rx="8" fill="#fff" stroke="#0066cc" stroke-width="4"/><rect x="726" y="200" width="120" height="14" rx="4" fill="#c5c7c9"/><rect x="726" y="230" width="90" height="14" rx="4" fill="#c5c7c9"/>
+              <text x="786" y="500" text-anchor="middle" fill="#17324d" font-family="Titillium Web, Tahoma, sans-serif" font-size="30" font-weight="700">Rimborso</text>
+            </g>
+            <g class="appare-4">
+              <circle cx="1080" cy="400" r="56" fill="#0066cc"/><text x="1080" y="418" text-anchor="middle" fill="#fff" font-family="Titillium Web, Tahoma, sans-serif" font-size="52" font-weight="700">4</text>
+              <rect x="1000" y="170" width="160" height="130" rx="8" fill="#fff" stroke="#0066cc" stroke-width="4"/><rect x="1020" y="200" width="120" height="14" rx="4" fill="#c5c7c9"/><rect x="1020" y="230" width="90" height="14" rx="4" fill="#c5c7c9"/>
+              <text x="1080" y="500" text-anchor="middle" fill="#17324d" font-family="Titillium Web, Tahoma, sans-serif" font-size="30" font-weight="700">Regione</text>
+            </g>
+            <text x="640" y="110" text-anchor="middle" fill="#17324d" font-family="Titillium Web, Tahoma, sans-serif" font-size="44" font-weight="700">Quattro tappe pubbliche, quattro liste diverse</text>
+          </svg>
+          <p class="didascalia">Europa, Italia, rimborso, strutture della tua regione: informazioni pubbliche, ma sparse in elenchi scritti per gli addetti ai lavori.</p>
+        </div>
+
+        <!-- Scena 3: cerca il principio attivo -->
+        <div style="background:#0066cc" class="scena" data-durata="11000">
+          <svg viewBox="0 0 1280 720" aria-hidden="true">
+            <rect width="1280" height="720" fill="#0066cc"/>
+            <g class="sale">
+              <circle cx="300" cy="280" r="60" fill="#f5d0b5"/>
+              <rect x="220" y="350" width="160" height="220" rx="50" fill="#fbfcfe"/>
+            </g>
+            <g class="sale-2">
+              <rect x="520" y="200" width="560" height="110" rx="10" fill="#fff" stroke="#17324d" stroke-width="4"/>
+              <text x="550" y="245" fill="#5c6f82" font-family="Titillium Web, Tahoma, sans-serif" font-size="26">Principio attivo o malattia</text>
+              <rect class="scrive" x="550" y="262" width="0" height="26" fill="#17324d"/>
+            </g>
+            <g class="sale-5">
+              <rect x="520" y="330" width="560" height="170" rx="10" fill="#fff"/>
+              <text x="550" y="385" fill="#17324d" font-family="Titillium Web, Tahoma, sans-serif" font-size="34" font-weight="700">Tofersen</text>
+              <text x="550" y="425" fill="#5c6f82" font-family="Titillium Web, Tahoma, sans-serif" font-size="26">Sclerosi laterale amiotrofica</text>
+              <text x="550" y="470" fill="#008758" font-family="Titillium Web, Tahoma, sans-serif" font-size="24" font-weight="700">Rimborsato con registro di monitoraggio</text>
+            </g>
+            <text x="640" y="110" text-anchor="middle" fill="#fff" font-family="Titillium Web, Tahoma, sans-serif" font-size="44" font-weight="700">Cum Cura · 1. Cerca la terapia</text>
+          </svg>
+          <p class="didascalia">Cum Cura, "con cura": le informazioni messe insieme con attenzione. Scrivi il principio attivo, il nome che leggi sulla prescrizione. Niente marchi.</p>
+        </div>
+
+        <!-- Scena 4: scegli malattia e regione -->
+        <div style="background:#f5f8fc" class="scena" data-durata="10000">
+          <svg viewBox="0 0 1280 720" aria-hidden="true">
+            <rect width="1280" height="720" fill="#f5f8fc"/>
+            <text x="640" y="110" text-anchor="middle" fill="#17324d" font-family="Titillium Web, Tahoma, sans-serif" font-size="44" font-weight="700">2. Scegli malattia e regione</text>
+            <g class="sale">
+              <rect x="120" y="200" width="480" height="90" rx="8" fill="#fff" stroke="#c5c7c9" stroke-width="3"/><rect x="120" y="200" width="10" height="90" fill="#0066cc"/>
+              <text x="160" y="255" fill="#17324d" font-family="Titillium Web, Tahoma, sans-serif" font-size="30" font-weight="600">Sclerosi laterale amiotrofica</text>
+            </g>
+            <g class="sale-2">
+              <rect x="120" y="310" width="480" height="90" rx="8" fill="#fff" stroke="#c5c7c9" stroke-width="3"/><rect x="120" y="310" width="10" height="90" fill="#c5c7c9"/>
+              <text x="160" y="365" fill="#5c6f82" font-family="Titillium Web, Tahoma, sans-serif" font-size="30" font-weight="600">Altra indicazione</text>
+            </g>
+            <g class="sale-3">
+              <rect x="700" y="200" width="460" height="90" rx="8" fill="#fff" stroke="#17324d" stroke-width="4"/>
+              <text x="730" y="255" fill="#17324d" font-family="Titillium Web, Tahoma, sans-serif" font-size="30" font-weight="600">Lazio</text>
+              <path d="M1110 230 l20 24 l20 -24" fill="none" stroke="#17324d" stroke-width="5"/>
+            </g>
+            <g class="sale-4">
+              <rect x="700" y="320" width="460" height="220" rx="8" fill="#e6f0fa"/>
+              <text x="730" y="370" fill="#17324d" font-family="Titillium Web, Tahoma, sans-serif" font-size="26" font-weight="700">Nessuna geolocalizzazione.</text>
+              <text x="730" y="415" fill="#17324d" font-family="Titillium Web, Tahoma, sans-serif" font-size="26" font-weight="700">Nessun dato personale.</text>
+              <text x="730" y="460" fill="#17324d" font-family="Titillium Web, Tahoma, sans-serif" font-size="26" font-weight="700">Nessun salvataggio.</text>
+            </g>
+          </svg>
+          <p class="didascalia">In caso di scelta di un principio attivo, il portale suggerisce le patologie indicate.</p>
+        </div>
+
+        <!-- Scena 5: le tappe con le date -->
+        <div style="background:#fbfcfe" class="scena" data-durata="13000">
+          <svg viewBox="0 0 1280 720" aria-hidden="true">
+            <rect width="1280" height="720" fill="#fbfcfe"/>
+            <text x="640" y="100" text-anchor="middle" fill="#17324d" font-family="Titillium Web, Tahoma, sans-serif" font-size="44" font-weight="700">3. Leggi le tappe, con data e fonte</text>
+            <path class="linea-cresce" d="M140 190 V620" stroke="#008758" stroke-width="8" stroke-linecap="round" fill="none" stroke-dasharray="1000" stroke-dashoffset="1000"/>
+            <g class="appare"><circle cx="140" cy="190" r="34" fill="#008758"/><path d="M122 190 l12 12 l24 -26" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="210" y="183" fill="#17324d" font-family="Titillium Web, Tahoma, sans-serif" font-size="32" font-weight="700">Approvato in Europa</text><text x="210" y="220" fill="#5c6f82" font-family="Titillium Web, Tahoma, sans-serif" font-size="26">29 maggio 2024 · fonte AIFA, lista C(nn)</text></g>
+            <g class="appare-2"><circle cx="140" cy="330" r="34" fill="#008758"/><path d="M122 330 l12 12 l24 -26" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="210" y="323" fill="#17324d" font-family="Titillium Web, Tahoma, sans-serif" font-size="32" font-weight="700">Arrivato in Italia, rimborso da decidere</text><text x="210" y="360" fill="#5c6f82" font-family="Titillium Web, Tahoma, sans-serif" font-size="26">31 luglio 2024 · fonte AIFA, lista C(nn)</text></g>
+            <g class="appare-3"><circle cx="140" cy="470" r="34" fill="#008758"/><path d="M122 470 l12 12 l24 -26" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="210" y="463" fill="#17324d" font-family="Titillium Web, Tahoma, sans-serif" font-size="32" font-weight="700">Rimborsato dal Servizio sanitario</text><text x="210" y="500" fill="#5c6f82" font-family="Titillium Web, Tahoma, sans-serif" font-size="26">22 settembre 2026 · registri di monitoraggio</text></g>
+            <g class="appare-4"><circle cx="140" cy="610" r="34" fill="#008758"/><path d="M122 610 l12 12 l24 -26" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="210" y="603" fill="#17324d" font-family="Titillium Web, Tahoma, sans-serif" font-size="32" font-weight="700">Prescrivibile nel Lazio in 7 strutture</text><text x="210" y="640" fill="#5c6f82" font-family="Titillium Web, Tahoma, sans-serif" font-size="26">elenco delle strutture del SSN abilitate</text></g>
+          </svg>
+          <p class="didascalia">Ogni tappa spiegata in tre righe, con la data e il collegamento alla lista ufficiale.</p>
+        </div>
+
+        <!-- Scena 6: il prospetto al medico -->
+        <div style="background:#f5f8fc" class="scena" data-durata="12000">
+          <svg viewBox="0 0 1280 720" aria-hidden="true">
+            <rect width="1280" height="720" fill="#f5f8fc"/>
+            <text x="640" y="100" text-anchor="middle" fill="#17324d" font-family="Titillium Web, Tahoma, sans-serif" font-size="44" font-weight="700">Da portare al medico</text>
+            <g class="cammina">
+              <circle cx="300" cy="300" r="60" fill="#f5d0b5"/>
+              <rect x="220" y="370" width="160" height="230" rx="50" fill="#0066cc"/>
+            </g>
+            <g class="sale-3">
+              <rect x="470" y="250" width="240" height="330" rx="6" fill="#fff" stroke="#17324d" stroke-width="4"/>
+              <rect x="495" y="285" width="190" height="14" rx="4" fill="#0066cc"/>
+              <circle cx="520" cy="340" r="14" fill="#008758"/><circle cx="570" cy="340" r="14" fill="#008758"/><circle cx="620" cy="340" r="14" fill="#008758"/><circle cx="670" cy="340" r="14" fill="#008758"/>
+              <rect x="495" y="380" width="190" height="10" rx="4" fill="#c5c7c9"/><rect x="495" y="405" width="150" height="10" rx="4" fill="#c5c7c9"/><rect x="495" y="430" width="170" height="10" rx="4" fill="#c5c7c9"/>
+              <rect x="495" y="470" width="190" height="10" rx="4" fill="#c5c7c9"/><rect x="495" y="495" width="120" height="10" rx="4" fill="#c5c7c9"/>
+              <rect x="495" y="535" width="190" height="24" rx="4" fill="none" stroke="#17324d" stroke-width="3"/>
+            </g>
+            <g class="sale-4">
+              <circle cx="980" cy="300" r="60" fill="#f5d0b5"/>
+              <rect x="900" y="370" width="160" height="230" rx="50" fill="#fbfcfe" stroke="#17324d" stroke-width="4"/>
+              <rect x="960" y="400" width="40" height="80" rx="4" fill="#0066cc"/>
+            </g>
+            <g class="sale-5">
+              <text x="800" y="660" text-anchor="middle" fill="#17324d" font-family="Titillium Web, Tahoma, sans-serif" font-size="28" font-weight="700">Tappe · strutture · fonti · tre domande da fare</text>
+            </g>
+          </svg>
+          <p class="didascalia">Alla fine hai un prospetto da portare al medico: tappe, strutture, fonti e tre possibili domande da fare. Lo scarichi in PDF.</p>
+        </div>
+
+        <!-- Scena 7: chiusura -->
+        <div style="background:#0066cc" class="scena" data-durata="11000">
+          <svg viewBox="0 0 1280 720" aria-hidden="true">
+            <rect width="1280" height="720" fill="#0066cc"/>
+            <g class="sale">
+              <rect x="560" y="150" width="160" height="160" rx="40" fill="#fff"/>
+              <circle cx="640" cy="230" r="46" fill="none" stroke="#0066cc" stroke-width="14"/>
+              <path d="M612 232 l20 20 l36 -42" fill="none" stroke="#0066cc" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+            <g class="sale-2">
+              <text x="640" y="400" text-anchor="middle" fill="#fff" font-family="Titillium Web, Tahoma, sans-serif" font-size="84" font-weight="700">Cum Cura</text>
+            </g>
+            <g class="sale-4">
+              <text x="640" y="470" text-anchor="middle" fill="#fff" font-family="Titillium Web, Tahoma, sans-serif" font-size="40" font-weight="600">La salute, insieme.</text>
+              <text x="640" y="515" text-anchor="middle" fill="#dce7f2" font-family="Titillium Web, Tahoma, sans-serif" font-size="30">Accanto al medico, mai al suo posto.</text>
+              <text x="640" y="575" text-anchor="middle" fill="#dce7f2" font-family="Titillium Web, Tahoma, sans-serif" font-size="28">Dati aperti AIFA · codice aperto · nessun dato personale</text>
+            </g>
+          </svg>
+          <p class="didascalia">Cum Cura. La salute, insieme.</p>
+        </div>
+      </div>
+
+      <div class="controlli">
+        <button type="button" class="btn btn-pieno" id="avvia">Avvia</button>
+        <button type="button" class="btn" id="indietro">Scena precedente</button>
+        <button type="button" class="btn" id="avanti">Scena successiva</button>
+        <div class="barra-avanzamento" aria-hidden="true"><div id="avanzamento"></div></div>
+        <span id="contatore" class="nota">Scena 1 di 7</span>
+      </div>
+
+      <section class="scene-elenco" aria-label="Didascalie del video">
+        <h2>Le scene</h2>
+        <ol id="elenco-scene"></ol>
+      </section>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <div class="contenitore">
+      <p class="avviso"><strong>Queste informazioni non sostituiscono il medico.</strong> In emergenza chiama il 112.</p>
+      <p>Prototipo non commerciale per la challenge "Ultimo Miglio" di Beautiful Hack 2026. Testi e grafiche: CC BY-NC 4.0.</p>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    var scene = Array.prototype.slice.call(document.querySelectorAll(".scena"));
+    var corrente = 0, timer = null, inizio = 0, inCorso = false, tick = null;
+    var btn = document.getElementById("avvia"), cont = document.getElementById("contatore"), bar = document.getElementById("avanzamento");
+    var elenco = document.getElementById("elenco-scene");
+    scene.forEach(function (s, i) {
+      var li = document.createElement("li");
+      var b = document.createElement("button"); b.type = "button"; b.className = "btn-indietro";
+      b.textContent = (i + 1) + ". " + s.querySelector(".didascalia").textContent;
+      b.addEventListener("click", function () { mostra(i); ferma(); });
+      li.appendChild(b); elenco.appendChild(li);
+    });
+    function mostra(i) {
+      corrente = (i + scene.length) % scene.length;
+      scene.forEach(function (s, k) { s.classList.toggle("attiva", k === corrente); });
+      cont.textContent = "Scena " + (corrente + 1) + " di " + scene.length;
+      bar.style.width = "0";
+    }
+    function durata() { return parseInt(scene[corrente].getAttribute("data-durata"), 10) || 8000; }
+    function avvia() {
+      inCorso = true; btn.textContent = "Pausa"; inizio = Date.now();
+      // Riattiva le animazioni della scena corrente
+      var s = scene[corrente]; s.classList.remove("attiva"); void s.offsetWidth; s.classList.add("attiva");
+      timer = setTimeout(function () {
+        if (corrente < scene.length - 1) { mostra(corrente + 1); avvia(); }
+        else { ferma(); btn.textContent = "Rivedi"; }
+      }, durata());
+      tick = setInterval(function () { bar.style.width = Math.min(100, (Date.now() - inizio) / durata() * 100) + "%"; }, 200);
+    }
+    function ferma() {
+      inCorso = false; clearTimeout(timer); clearInterval(tick); btn.textContent = "Avvia";
+    }
+    btn.addEventListener("click", function () {
+      if (inCorso) { ferma(); return; }
+      if (btn.textContent === "Rivedi") mostra(0);
+      avvia();
+    });
+    document.getElementById("avanti").addEventListener("click", function () { ferma(); mostra(corrente + 1); });
+    document.getElementById("indietro").addEventListener("click", function () { ferma(); mostra(corrente - 1); });
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key === "ArrowRight") { ferma(); mostra(corrente + 1); }
+      if (ev.key === "ArrowLeft") { ferma(); mostra(corrente - 1); }
+    });
+    // Parametri per la produzione dell'MP4 (build/crea_video.py):
+    //   ?scena=N  parte dalla scena N;  ?auto=1  avvia da solo;  ?pieno=1  solo il video a tutto schermo
+    var q = location.search;
+    var mS = /[?&]scena=(\d+)/.exec(q);
+    if (mS) mostra(parseInt(mS[1], 10) - 1);
+    if (/[?&]pieno=1/.test(q)) document.body.classList.add("pieno");
+    if (/[?&]auto=1/.test(q)) avvia();
+  })();
+  </script>
+</body>
+</html>
