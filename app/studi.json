@@ -1,1 +1,1664 @@
-{"fonte":"ClinicalTrials.gov","scaricato_il":"2026-12-01","dati_registro":"2026-11-30","principi":{"donanemab":{"INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)":["NCT04437511"]},"asfotasealfa":{"IPOFOSFATASIA":["NCT01176266"]},"nusinersen":{"ATROFIA MUSCOLARE SPINALE":["NCT02594124","NCT02292537","NCT02193074"]},"ipilimumab":{"CARCINOMA DEL COLON RETTO":[],"CARCINOMA DEL COLON-RETTO":[],"CARCINOMA POLMONARE NON A PICCOLE CELLULE":[],"CARCINOMA RENALE":[],"MELANOMA METASTATICO":["NCT02599402"],"MESOTELIOMA MALIGNO DELLA PLEURA":[]},"nivolumab":{"ADENOCARCINOMA DELLO STOMACO, GIUNZIONE ED ESOFAGO":[],"CARCINOMA A CELLULE SQUAMOSE DI TESTA E COLLO":[],"CARCINOMA DEL COLON RETTO":["NCT05845450"],"CARCINOMA DEL COLON-RETTO":["NCT05845450"],"CARCINOMA POLMONARE NON A PICCOLE CELLULE":["NCT03195491","NCT02768558"],"CARCINOMA RENALE":[],"CARCINOMA SQUAMOSO DELL'ESOFAGO":[],"CARCINOMA UROTELIALE":[],"LINFOMA DI HODGKIN":[],"MELANOMA ADIUVANTE":["NCT04099251","NCT02599402"],"MELANOMA METASTATICO":["NCT04099251","NCT02599402"],"MESOTELIOMA MALIGNO DELLA PLEURA":[]}}}
+{
+    "fonte": "ClinicalTrials.gov",
+    "scaricato_il": "2026-12-01",
+    "dati_registro": "2026-11-30",
+    "principi": {
+        "abemaciclib": {
+            "CARCINOMA MAMMARIO": [
+                "NCT05386108",
+                "NCT06259929",
+                "NCT02107703",
+                "NCT02246621"
+            ],
+            "CARCINOMA MAMMARIO STADIO INIZIALE": [
+                "NCT05386108",
+                "NCT06259929",
+                "NCT02107703",
+                "NCT02246621"
+            ]
+        },
+        "acalabrutinib": {
+            "LEUCEMIA LINFATICA CRONICA": [
+                "NCT07024706",
+                "NCT04502394",
+                "NCT04008706"
+            ],
+            "LINFOMA A CELLULE MANTELLARI": []
+        },
+        "acoramidis": {
+            "AMILOIDOSI CARDIACA DA TTR": [
+                "NCT07298044",
+                "NCT06563895",
+                "NCT04622046",
+                "NCT03860935"
+            ]
+        },
+        "adagrasib": {
+            "CARCINOMA POLMONARE NON A PICCOLE CELLULE": []
+        },
+        "afatinib": {
+            "CARCINOMA POLMONARE NON A PICCOLE CELLULE": [
+                "NCT01853826",
+                "NCT01953913",
+                "NCT02044380",
+                "NCT01814553"
+            ]
+        },
+        "alectinib": {
+            "CARCARCINOMA POLMONARE NON A PICCOLE CELLULE": []
+        },
+        "alirocumab": {
+            "IPERCOLESTEROLEMIA": [
+                "NCT02476006",
+                "NCT03510715",
+                "NCT02023879",
+                "NCT01954394",
+                "NCT02585778"
+            ]
+        },
+        "amivantamab": {
+            "CARCINOMA POLMONARE NON A PICCOLE CELLULE": [
+                "NCT06667076",
+                "NCT05498428",
+                "NCT07392658"
+            ]
+        },
+        "anifrolumab": {
+            "LUPUS ERITEMATOSO SISTEMICO (LES)": [
+                "NCT05835310",
+                "NCT02794285",
+                "NCT02446899"
+            ]
+        },
+        "apixaban": {
+            "TVP ED EP, TRATTAMENTO E PREVENZIONE DELLE RECIDIVE": []
+        },
+        "asfotasealfa": {
+            "IPOFOSFATASIA": [
+                "NCT01176266"
+            ]
+        },
+        "atezolizumab": {
+            "CARCINOMA MAMMARIO": [
+                "NCT06690840",
+                "NCT04148911",
+                "NCT03371017",
+                "NCT03726879",
+                "NCT03125902",
+                "NCT03197935"
+            ],
+            "CARCINOMA POLMONARE A PICCOLE CELLULE": [
+                "NCT06771518",
+                "NCT06663098",
+                "NCT04665856"
+            ],
+            "CARCINOMA POLMONARE NON A PICCOLE CELLULE": [
+                "NCT04294810",
+                "NCT03456063",
+                "NCT06267001"
+            ],
+            "EPATOCARCINOMA": [
+                "NCT07276100",
+                "NCT04487067",
+                "NCT04732286"
+            ]
+        },
+        "atogepant": {
+            "EMICRANIA": [
+                "NCT06810505",
+                "NCT05216263",
+                "NCT04437433",
+                "NCT04829747",
+                "NCT03939312"
+            ]
+        },
+        "avelumab": {
+            "CARCINOMA A CELLULE DI MERKEL": [],
+            "CARCINOMA UROTELIALE": []
+        },
+        "axicabtageneciloleucel": {
+            "LINFOMA NON HODGKIN FOLLICOLARE": [],
+            "LINFOMA NON-HODGKIN (LNH) A CELLULE B AGGRESSIVO": []
+        },
+        "azacitidina": {
+            "LEUCEMIA MIELOIDE ACUTA": [
+                "NCT06852222",
+                "NCT05907057",
+                "NCT05079230",
+                "NCT04842604",
+                "NCT03941964",
+                "NCT03151408",
+                "NCT00887068"
+            ]
+        },
+        "aztreonamavibactam": {
+            "INFEZIONE": []
+        },
+        "belantamabmafodotin": {
+            "MIELOMA MULTIPLO": [
+                "NCT04549363"
+            ]
+        },
+        "belimumab": {
+            "LUPUS ERITEMATOSO SISTEMICO": [
+                "NCT03312907",
+                "NCT01597622",
+                "NCT00712933",
+                "NCT01345253",
+                "NCT01484496"
+            ],
+            "NEFRITE LUPICA": [
+                "NCT01639339"
+            ]
+        },
+        "betulapendularothbetulapubescensehrh": {
+            "EPIDERMOLISI BOLLOSA": [
+                "NCT03068780"
+            ]
+        },
+        "binimetinib": {
+            "MELANOMA METASTATICO": []
+        },
+        "blinatumomab": {
+            "LEUCEMIA LINFOBLASTICA ACUTA (PH+)": [
+                "NCT03476239"
+            ],
+            "LEUCEMIA LINFOBLASTICA ACUTA (PH-)": [
+                "NCT03476239"
+            ]
+        },
+        "brentuximabvedotin": {
+            "LINFOMA ANAPLASTICO A GRANDI CELLULE SISTEMICO": [],
+            "LINFOMA CUTANEO A CELLULE T": [],
+            "LINFOMA DI HODGKIN CD30+": [
+                "NCT01100502"
+            ]
+        },
+        "brexucabtageneautoleucel": {
+            "LEUCEMIA LINFOBLASTICA ACUTA": [],
+            "LINFOMA A CELLULE MANTELLARI": []
+        },
+        "burosumab": {
+            "IPOFOSTATEMIA FGF-23 CORRELATA": [],
+            "IPOFOSTATEMIA X-LINKED": [
+                "NCT02537431",
+                "NCT02526160"
+            ]
+        },
+        "cabozantinib": {
+            "CARCINOMA DELLA TIROIDE": [
+                "NCT03690388"
+            ],
+            "CARCINOMA RENALE": [
+                "NCT07011719"
+            ],
+            "EPATOCARCINOMA": [
+                "NCT01908426"
+            ],
+            "TUMORE NEUROENDOCRINO PANCREATICO/EXTRA-PENCREATICO": [
+                "NCT04893785",
+                "NCT03375320"
+            ]
+        },
+        "capmatinib": {
+            "CARCINOMA POLMONARE NON A PICCOLE CELLULE": []
+        },
+        "carfilzomib": {
+            "MIELOMA MULTIPLO": [
+                "NCT03029234"
+            ]
+        },
+        "cefepimeenmetazobactam": {
+            "INFEZIONE": []
+        },
+        "cefiderocol": {
+            "INFEZIONE": []
+        },
+        "ceftazidimeavibactam": {
+            "INFEZIONE": []
+        },
+        "ceftolozanotazobactam": {
+            "INFEZIONE": [
+                "NCT02728089",
+                "NCT02739997"
+            ]
+        },
+        "celluleautologhecdcodificantiperilgenearsa": {
+            "LEUCODISTROFIA METACROMATICA": []
+        },
+        "cemiplimab": {
+            "CARCINOMA BASOCELLULARE": [],
+            "CARCINOMA CERVICE UTERINA": [],
+            "CARCINOMA CUTANEO A CELLULE SQUAMOSE": [],
+            "CARCINOMA POLMONARE NON A PICCOLE CELLULE": [
+                "NCT06931717"
+            ]
+        },
+        "cerliponasealfa": {
+            "CEROIDOLIPOFUSCINOSI NEURONALE": []
+        },
+        "ciltacabtageneautoleucel": {
+            "MIELOMA MULTIPLO": []
+        },
+        "crovalimab": {
+            "EMOGLOBINURIA PAROSSISTICA NOTTURNA": [
+                "NCT04654468"
+            ]
+        },
+        "dabigatranetexilato": {
+            "TVP ED EP, TRATTAMENTO E PREVENZIONE DELLE RECIDIVE": [
+                "NCT02197416",
+                "NCT00558259"
+            ]
+        },
+        "dabrafenib": {
+            "GLIOMA A BASSO GRADO": [],
+            "GLIOMA AD ALTO GRADO": [],
+            "MELANOMA ADIUVANTE": [
+                "NCT03551626"
+            ],
+            "MELANOMA METASTATICO": [
+                "NCT03551626"
+            ]
+        },
+        "danicopan": {
+            "EMOGLOBINURIA PAROSSISTICA NOTTURNA": [
+                "NCT04469465"
+            ]
+        },
+        "daratumumab": {
+            "AMILOIDOSI": [],
+            "MIELOMA MULTIPLO": []
+        },
+        "daunorubicinacitarabina": {
+            "LEUCEMIA MIELOIDE ACUTA": []
+        },
+        "decitabina": {
+            "LEUCEMIA MIELOIDE ACUTA": [
+                "NCT03941964"
+            ]
+        },
+        "decitabinacedazuridina": {
+            "LEUCEMIA MIELOIDE ACUTA": []
+        },
+        "difelikefalin": {
+            "PRURITO ASSOCIATO A MALATTIA RENALE CRONICA": [
+                "NCT03998163",
+                "NCT03281538"
+            ]
+        },
+        "dostarlimab": {
+            "CARCINOMA ENDOMETRIALE": []
+        },
+        "dupilumab": {
+            "BRONCOPNEUMOPATIA CRONICA OSTRUTTIVA": [
+                "NCT07053423",
+                "NCT04456673",
+                "NCT03930732"
+            ],
+            "PRURIGO NODULARE": []
+        },
+        "durvalumab": {
+            "CARCINOMA DELLA VESCICA": [
+                "NCT06960577"
+            ],
+            "CARCINOMA ENDOMETRIALE": [],
+            "CARCINOMA POLMONARE A PICCOLE CELLULE": [
+                "NCT04774380",
+                "NCT04712903",
+                "NCT04449861"
+            ],
+            "CARCINOMA POLMONARE NON A PICCOLE CELLULE": [
+                "NCT06284317",
+                "NCT06680050",
+                "NCT03706690",
+                "NCT03519971",
+                "NCT04385368",
+                "NCT04642469"
+            ],
+            "COLANGIOCARCINOMA": [
+                "NCT03875235"
+            ],
+            "EPATOCARCINOMA": []
+        },
+        "eculizumab": {
+            "MIASTENIA GRAVIS GENERALIZZATA": [
+                "NCT03759366",
+                "NCT02301624",
+                "NCT01997229"
+            ],
+            "NEURO MIELITE OTTICA DA SPETTRO": [
+                "NCT04155424",
+                "NCT02003144",
+                "NCT01892345"
+            ]
+        },
+        "edoxabantosylate": {
+            "TVP ED EP, TRATTAMENTO E PREVENZIONE DELLE RECIDIVE": []
+        },
+        "efgartigimod": {
+            "MIASTENIA GRAVIS GENERALIZZATA": [
+                "NCT06392386",
+                "NCT07284420",
+                "NCT06298552",
+                "NCT04818671",
+                "NCT03770403",
+                "NCT03669588"
+            ]
+        },
+        "eladocageneexuparvovec": {
+            "DEFICIT DI DECARBOSSILASI DEGLI L-AMINOACIDI AROMATICI (AADC)": []
+        },
+        "elafibranor": {
+            "COLANGITE BILIARE PRIMITIVA": []
+        },
+        "elbasvirgrazoprevir": {
+            "EPATITE C CRONICA": [
+                "NCT02105662",
+                "NCT02105688",
+                "NCT02600325",
+                "NCT02115321",
+                "NCT02251990"
+            ]
+        },
+        "elotuzumab": {
+            "MIELOMA MULTIPLO": []
+        },
+        "elranatamab": {
+            "MIELOMA MULTIPLO": []
+        },
+        "encorafenib": {
+            "CARCINOMA DEL COLON-RETTO": [],
+            "MELANOMA METASTATICO": []
+        },
+        "enfortumabvedotin": {
+            "CARCINOMA UROTELIALE": [
+                "NCT07475806"
+            ]
+        },
+        "entrectinib": {
+            "CARCINOMA POLMONARE NON A PICCOLE CELLULE": [],
+            "TUMORI SOLIDI CON FUSIONE GENI RECETTORE TIROSIN-CHINASICO NEUROTROFICO (NTRK)": []
+        },
+        "epcoritamab": {
+            "LINFOMA FOLLICOLARE": [],
+            "LINFOMA NON-HODGKIN (LNH) A CELLULE B AGGRESSIVO": []
+        },
+        "eptinezumab": {
+            "EMICRANIA": [
+                "NCT04152083"
+            ]
+        },
+        "eravacycline": {
+            "INFEZIONE": []
+        },
+        "erenumab": {
+            "EMICRANIA": [
+                "NCT03867201",
+                "NCT03812224",
+                "NCT02483585"
+            ]
+        },
+        "etranacogenedezaparvovec": {
+            "EMOFILIA B": []
+        },
+        "evinacumab": {
+            "IPERCOLESTEROLEMIA": [
+                "NCT03409744",
+                "NCT04233918"
+            ]
+        },
+        "evolocumab": {
+            "IPERCOLESTEROLEMIA": [
+                "NCT02624869",
+                "NCT01624142",
+                "NCT02392559",
+                "NCT01516879",
+                "NCT02304484"
+            ]
+        },
+        "exagamglogeneautotemcel": {
+            "ANEMIA FALCIFORME": [],
+            "BETA TALASSEMIA": []
+        },
+        "fedratinib": {
+            "MIELOFIBROSI": [
+                "NCT03755518"
+            ]
+        },
+        "finerenone": {
+            "MALATTIA RENALE CRONICA": [
+                "NCT05457283",
+                "NCT05901831",
+                "NCT02540993",
+                "NCT02545049"
+            ]
+        },
+        "fostamatinib": {
+            "TROMBOCITOPENIA IMMUNE": [
+                "NCT02077192",
+                "NCT02076399",
+                "NCT02076412"
+            ]
+        },
+        "fremanezumab": {
+            "EMICRANIA": [
+                "NCT04530110"
+            ]
+        },
+        "futibatinib": {
+            "COLANGIOCARCINOMA": []
+        },
+        "galcanezumab": {
+            "EMICRANIA": [
+                "NCT03963232",
+                "NCT03559257"
+            ]
+        },
+        "gemtuzumabozogamicin": {
+            "LEUCEMIA MIELOIDE ACUTA": [
+                "NCT04168502"
+            ]
+        },
+        "gilteritinib": {
+            "LEUCEMIA MIELOIDE ACUTA": [
+                "NCT02997202"
+            ]
+        },
+        "givinostat": {
+            "DISTROFIA DI DUCHENNE": [
+                "NCT05933057",
+                "NCT03373968",
+                "NCT06769633"
+            ]
+        },
+        "givosiran": {
+            "PORFIRIA EPATICA ACUTA": [
+                "NCT03338816"
+            ]
+        },
+        "glasdegib": {
+            "LEUCEMIA MIELOIDE ACUTA": [
+                "NCT04842604"
+            ]
+        },
+        "glecaprevirpibrentasvir": {
+            "EPATITE C CRONICA": [
+                "NCT04903626",
+                "NCT03067129",
+                "NCT02939989",
+                "NCT02966795",
+                "NCT02692703"
+            ]
+        },
+        "glofitamab": {
+            "LINFOMA NON-HODGKIN (LNH) A CELLULE B AGGRESSIVO": [
+                "NCT06806033"
+            ]
+        },
+        "ibrutinib": {
+            "LEUCEMIA LINFATICA CRONICA": [
+                "NCT05694312",
+                "NCT04758975",
+                "NCT04908228",
+                "NCT01611090"
+            ],
+            "LINFOMA A CELLULE MANTELLARI": [
+                "NCT01776840"
+            ],
+            "MACROGLOBULINEMIA DI WALDENSTROM": []
+        },
+        "icosapentetile": {
+            "RISCHIO CARDIOVASCOLARE": [
+                "NCT01492361"
+            ]
+        },
+        "idecabtagenevicleucel": {
+            "MIELOMA MULTIPLO": []
+        },
+        "imipenemcilastatinrelebactam": {
+            "INFEZIONE": [
+                "NCT03293485"
+            ]
+        },
+        "imlifidase": {
+            "IPERIMMUNITA PRE TRAPIANTO DI RENE": []
+        },
+        "immunoglobulineequineantilinfocititumani": {
+            "ANEMIA APLASTICA ACQUISITA": []
+        },
+        "inclisiran": {
+            "IPERCOLESTEROLEMIA": [
+                "NCT06597019",
+                "NCT05888103",
+                "NCT04652726",
+                "NCT03397121"
+            ]
+        },
+        "inebilizumab": {
+            "NEURO MIELITE OTTICA DA SPETTRO": [
+                "NCT02200770"
+            ]
+        },
+        "inotuzumabozogamicin": {
+            "LEUCEMIA LINFOBLASTICA ACUTA B(LLA B)": []
+        },
+        "ipilimumab": {
+            "CARCINOMA DEL COLON RETTO": [],
+            "CARCINOMA DEL COLON-RETTO": [],
+            "CARCINOMA POLMONARE NON A PICCOLE CELLULE": [],
+            "CARCINOMA RENALE": [],
+            "MELANOMA METASTATICO": [
+                "NCT02599402"
+            ],
+            "MESOTELIOMA MALIGNO DELLA PLEURA": []
+        },
+        "iptacopan": {
+            "EMOGLOBINURIA PAROSSISTICA NOTTURNA": [
+                "NCT06934967",
+                "NCT05630001",
+                "NCT04820530"
+            ],
+            "GLOMERULOPATIA DA COMPLEMENTO 3": [
+                "NCT03955445"
+            ]
+        },
+        "isatuximab": {
+            "MIELOMA MULTIPLO": []
+        },
+        "ivosidenib": {
+            "COLANGIOCARCINOMA": [],
+            "LEUCEMIA MIELOIDE ACUTA": [
+                "NCT05907057"
+            ]
+        },
+        "ixazomib": {
+            "MIELOMA MULTIPLO": [
+                "NCT03941860",
+                "NCT03748953",
+                "NCT02181413",
+                "NCT02312258"
+            ]
+        },
+        "larotrectinib": {
+            "TUMORI SOLIDI CON FUSIONE GENI RECETTORE TIROSIN-CHINASICO NEUROTROFICO (NTRK)": []
+        },
+        "lenvatinib": {
+            "CARCINOMA ENDOMETRIALE": [],
+            "CARCINOMA RENALE": [],
+            "EPATOCARCINOMA": [
+                "NCT04194775"
+            ]
+        },
+        "letermovir": {
+            "PROFILASSI DELLA MALATTIA DA CITOMEGALOVIRUS (CMV) IN PAZIENTI SOTTOPOSTI A TRAPIANTO DI RENE": [
+                "NCT05763823",
+                "NCT03930615",
+                "NCT04129398",
+                "NCT02137772"
+            ],
+            "PROFILASSI DELLA RIATTIVAZIONE E DELLA MALATTIA DA CITOMEGALOVIRUS (CMV) IN PAZIENTI SOTTOPOSTI A HSCT": [
+                "NCT05763823",
+                "NCT03930615",
+                "NCT04129398",
+                "NCT02137772"
+            ]
+        },
+        "lisocabtagenemaraleucel": {
+            "LINFOMA NON-HODGKIN (LNH) A CELLULE B AGGRESSIVO": []
+        },
+        "loncastuximabtesirine": {
+            "LINFOMA NON-HODGKIN (LNH) A CELLULE B AGGRESSIVO": [
+                "NCT06918912"
+            ]
+        },
+        "luoxodotreotid": {
+            "TUMORE NEUROENDOCRINO GASTROENTEROPANCREATICO": []
+        },
+        "luspatercept": {
+            "BETA TALASSEMIA": [
+                "NCT04064060",
+                "NCT02604433"
+            ],
+            "SINDROME MIELODISPLASTICA": [
+                "NCT04064060",
+                "NCT05924100",
+                "NCT02631070"
+            ]
+        },
+        "lutezioluvipivotidetetraxetan": {
+            "CARCINOMA PROSTATICO": [
+                "NCT07226986",
+                "NCT03511664"
+            ]
+        },
+        "mavacamten": {
+            "CARDIOMIOPATIA": [
+                "NCT05582395",
+                "NCT05414175",
+                "NCT05174416",
+                "NCT03470545"
+            ]
+        },
+        "melfalanflufenamide": {
+            "MIELOMA MULTIPLO": []
+        },
+        "mepolizumab": {
+            "BRONCOPNEUMOPATIA CRONICA OSTRUTTIVA": [
+                "NCT05138250",
+                "NCT04075331"
+            ]
+        },
+        "meropenemvaborbactam": {
+            "INFEZIONE": [
+                "NCT06828848"
+            ]
+        },
+        "midostaurina": {
+            "LEUCEMIA MIELOIDE ACUTA": [
+                "NCT03379727"
+            ]
+        },
+        "mirvetuximabsoravtansine": {
+            "CARCINOMA OVARICO": [
+                "NCT04296890"
+            ]
+        },
+        "mogamulizumab": {
+            "MICOSI FUNGOIDE/SINDROME DI SEZARY": [
+                "NCT04128072"
+            ]
+        },
+        "momelotinib": {
+            "MIELOFIBROSI": []
+        },
+        "mosunetuzumab": {
+            "LINFOMA NON HODGKIN FOLLICOLARE": []
+        },
+        "nemolizumab": {
+            "PRURIGO NODULARE": [
+                "NCT05052983",
+                "NCT04501679",
+                "NCT04501666"
+            ]
+        },
+        "nintedanib": {
+            "CARCINOMA POLMONARE NON A PICCOLE CELLULE": [
+                "NCT02231164"
+            ]
+        },
+        "niraparib": {
+            "CARCINOMA OVARICO": [
+                "NCT04641247",
+                "NCT06594679",
+                "NCT02655016"
+            ]
+        },
+        "niraparibabiraterone": {
+            "CARCINOMA PROSTATICO": []
+        },
+        "nirmatrelvirritonavir": {
+            "COVID-19": [
+                "NCT04960202",
+                "NCT05011513"
+            ]
+        },
+        "nivolumab": {
+            "ADENOCARCINOMA DELLO STOMACO, GIUNZIONE ED ESOFAGO": [],
+            "CARCINOMA A CELLULE SQUAMOSE DI TESTA E COLLO": [],
+            "CARCINOMA DEL COLON RETTO": [],
+            "CARCINOMA DEL COLON-RETTO": [],
+            "CARCINOMA POLMONARE NON A PICCOLE CELLULE": [
+                "NCT03195491",
+                "NCT02768558"
+            ],
+            "CARCINOMA RENALE": [],
+            "CARCINOMA SQUAMOSO DELL'ESOFAGO": [],
+            "CARCINOMA UROTELIALE": [],
+            "LINFOMA DI HODGKIN": [],
+            "MELANOMA ADIUVANTE": [
+                "NCT04099251",
+                "NCT02599402"
+            ],
+            "MELANOMA METASTATICO": [
+                "NCT04099251",
+                "NCT02599402"
+            ],
+            "MESOTELIOMA MALIGNO DELLA PLEURA": []
+        },
+        "nivolumabrelatlimab": {
+            "MELANOMA METASTATICO": []
+        },
+        "nusinersen": {
+            "ATROFIA MUSCOLARE SPINALE": [
+                "NCT02594124",
+                "NCT02292537",
+                "NCT02193074"
+            ]
+        },
+        "obinutuzumab": {
+            "LEUCEMIA LINFATICA CRONICA": [
+                "NCT04895436",
+                "NCT04908228",
+                "NCT01905943"
+            ],
+            "LINFOMA NON HODGKIN FOLLICOLARE": []
+        },
+        "olaparib": {
+            "CARCINOMA MAMMARIO": [
+                "NCT02032823",
+                "NCT03286842"
+            ],
+            "CARCINOMA OVARICO": [
+                "NCT03534453",
+                "NCT01874353",
+                "NCT01844986",
+                "NCT03402841",
+                "NCT03106987"
+            ],
+            "CARCINOMA PROSTATICO": [
+                "NCT05171816",
+                "NCT03732820"
+            ]
+        },
+        "olipudasialfa": {
+            "DEFICIT DI SFINGOMIELINASI ACIDA": []
+        },
+        "omaveloxone": {
+            "ATASSIA DI FRIEDREICH": []
+        },
+        "onasemnogeneabeparvovec": {
+            "ATROFIA MUSCOLARE SPINALE": [
+                "NCT05089656",
+                "NCT05386680"
+            ]
+        },
+        "osimertinib": {
+            "CARCINOMA POLMONARE NON A PICCOLE CELLULE": [
+                "NCT03521154"
+            ]
+        },
+        "palbociclib": {
+            "CARCINOMA MAMMARIO": [
+                "NCT04191499",
+                "NCT01864746",
+                "NCT02600923",
+                "NCT02692755"
+            ]
+        },
+        "palopegteriparatide": {
+            "IPOPARATIROIDISMO CRONICO": [
+                "NCT04701203"
+            ]
+        },
+        "pegcetacoplan": {
+            "EMOGLOBINURIA PAROSSISTICA NOTTURNA": [
+                "NCT03531255"
+            ]
+        },
+        "pegzilarginasi": {
+            "DEFICIT DI ARGINASI 1": [
+                "NCT06582524"
+            ]
+        },
+        "pembrolizumab": {
+            "ADENOCARCINOMA DELLO STOMACO O DELLA GIUNZIONE GASTROESOFAGEA": [],
+            "CARCINOMA A CELLULE SQUAMOSE DI TESTA E COLLO": [
+                "NCT04428333"
+            ],
+            "CARCINOMA CERVICE UTERINA": [],
+            "CARCINOMA DEL COLON-RETTO": [
+                "NCT05492682"
+            ],
+            "CARCINOMA DELL'ESOFAGO-GIUNZIONE": [],
+            "CARCINOMA ENDOMETRIALE": [],
+            "CARCINOMA MAMMARIO": [
+                "NCT05492682"
+            ],
+            "CARCINOMA MAMMARIO STADIO INIZIALE": [
+                "NCT05492682"
+            ],
+            "CARCINOMA POLMONARE NON A PICCOLE CELLULE": [
+                "NCT05492682",
+                "NCT03425643",
+                "NCT02504372",
+                "NCT03829319",
+                "NCT03924869",
+                "NCT04716933"
+            ],
+            "CARCINOMA RENALE": [
+                "NCT03142334"
+            ],
+            "CARCINOMA UROTELIALE": [
+                "NCT07475806"
+            ],
+            "COLANGIOCARCINOMA": [
+                "NCT04924062",
+                "NCT04003636"
+            ],
+            "LINFOMA DI HODGKIN": [
+                "NCT02332668"
+            ],
+            "MELANOMA ADIUVANTE": [
+                "NCT02332668",
+                "NCT05492682",
+                "NCT02362594",
+                "NCT03553836"
+            ],
+            "MELANOMA METASTATICO": [
+                "NCT02332668",
+                "NCT05492682",
+                "NCT02362594",
+                "NCT03553836"
+            ]
+        },
+        "pemigatinib": {
+            "COLANGIOCARCINOMA": []
+        },
+        "pertuzumab": {
+            "CARCINOMA MAMMARIO STADIO INIZIALE": [
+                "NCT03726879",
+                "NCT01572038",
+                "NCT02019277"
+            ]
+        },
+        "pertuzumabtrastuzumab": {
+            "CARCINOMA MAMMARIO": []
+        },
+        "pirtobrutinib": {
+            "LEUCEMIA LINFATICA CRONICA": [
+                "NCT07218341",
+                "NCT06876662",
+                "NCT06876649"
+            ],
+            "LINFOMA A CELLULE MANTELLARI": []
+        },
+        "polatuzumabvedotin": {
+            "LINFOMA NON-HODGKIN (LNH) A CELLULE B AGGRESSIVO": []
+        },
+        "proteinadiarachidi": {
+            "ALLERGIA ALLE ARACHIDI": [
+                "NCT03292484",
+                "NCT02635776"
+            ]
+        },
+        "quizartinib": {
+            "LEUCEMIA MIELOIDE ACUTA": []
+        },
+        "radamts": {
+            "PORPORA TROMBOTICA TROMBOCITOPENICA CONGENITA": []
+        },
+        "radiodicloruro": {
+            "CARCINOMA PROSTATICO CASTRAZIONE RESISTENTE": [
+                "NCT02043678"
+            ]
+        },
+        "ravulizumab": {
+            "EMOGLOBINURIA PAROSSISTICA NOTTURNA": [
+                "NCT06578949",
+                "NCT03406507"
+            ],
+            "MIASTENIA GRAVIS GENERALIZZATA": [
+                "NCT03920293"
+            ],
+            "NEURO MIELITE OTTICA DA SPETTRO": [
+                "NCT04201262"
+            ],
+            "SINDROME EMOLITICO UREMICA ATIPICA": [
+                "NCT03131219",
+                "NCT02949128"
+            ]
+        },
+        "regorafenib": {
+            "EPATOCARCINOMA": [
+                "NCT01774344"
+            ]
+        },
+        "remdesivir": {
+            "COVID-19": [
+                "NCT06729593",
+                "NCT04431453",
+                "NCT04745351"
+            ]
+        },
+        "retifanlimab": {
+            "CARCINOMA A CELLULE DI MERKEL": []
+        },
+        "ribociclib": {
+            "CARCINOMA MAMMARIO": [
+                "NCT07405801",
+                "NCT03439046",
+                "NCT01958021",
+                "NCT02278120",
+                "NCT02422615",
+                "NCT02941926"
+            ],
+            "CARCINOMA MAMMARIO STADIO INIZIALE": [
+                "NCT07405801",
+                "NCT03439046",
+                "NCT01958021",
+                "NCT02278120",
+                "NCT02422615",
+                "NCT02941926"
+            ]
+        },
+        "rimegepantsulfate": {
+            "EMICRANIA": [
+                "NCT05810038",
+                "NCT05399485",
+                "NCT05371652",
+                "NCT03732638",
+                "NCT03235479"
+            ]
+        },
+        "ripretinib": {
+            "TUMORE STROMALE GASTROINTESTINALE": []
+        },
+        "risdiplam": {
+            "ATROFIA MUSCOLARE SPINALE": []
+        },
+        "rivaroxaban": {
+            "TVP ED EP, TRATTAMENTO E PREVENZIONE DELLE RECIDIVE": [
+                "NCT03506815",
+                "NCT00439725"
+            ]
+        },
+        "romosozumab": {
+            "OSTEOPOROSI": [
+                "NCT05067335",
+                "NCT01575834",
+                "NCT02791516",
+                "NCT02186171"
+            ]
+        },
+        "ropeginterferonealfab": {
+            "POLICITEMIA VERA": []
+        },
+        "rozanolixizumab": {
+            "MIASTENIA GRAVIS GENERALIZZATA": []
+        },
+        "rucaparib": {
+            "CARCINOMA OVARICO": [
+                "NCT04676334",
+                "NCT01968213"
+            ]
+        },
+        "ruxolitinib": {
+            "MIELOFIBROSI": [
+                "NCT05037760",
+                "NCT04551066",
+                "NCT04551053",
+                "NCT01493414",
+                "NCT02087059"
+            ]
+        },
+        "sacituzumabgovitecan": {
+            "CARCINOMA MAMMARIO": []
+        },
+        "sacubitrilevalsartan": {
+            "INSUFFICIENZA CARDIACA CRONICA SINTOMATICA": [
+                "NCT06149104",
+                "NCT03785405",
+                "NCT03909295",
+                "NCT02226120"
+            ]
+        },
+        "sacubitrilvalsartan": {
+            "INSUFFICIENZA CARDIACA CRONICA SINTOMATICA": [
+                "NCT06149104",
+                "NCT03785405",
+                "NCT03909295",
+                "NCT02226120"
+            ]
+        },
+        "satralizumab": {
+            "NEURO MIELITE OTTICA DA SPETTRO": [
+                "NCT05199688",
+                "NCT04660539",
+                "NCT02028884",
+                "NCT02073279"
+            ]
+        },
+        "sebelipasealfa": {
+            "DEFICIT DI LIPASI ACIDA LISOSOMIALE": []
+        },
+        "seladelpar": {
+            "COLANGITE BILIARE PRIMITIVA": [
+                "NCT04620733"
+            ]
+        },
+        "selinexor": {
+            "MIELOMA MULTIPLO": []
+        },
+        "selpercatinib": {
+            "CARCINOMA DELLA TIROIDE": [],
+            "CARCINOMA POLMONARE NON A PICCOLE CELLULE": []
+        },
+        "serplulimab": {
+            "CARCINOMA POLMONARE A PICCOLE CELLULE": [
+                "NCT04063163"
+            ]
+        },
+        "setmelanotide": {
+            "OBESITA E CONTROLLO DELLA FAME": [
+                "NCT05774756",
+                "NCT03651765",
+                "NCT02896192",
+                "NCT03287960"
+            ]
+        },
+        "sofosbuvirvelpatasvir": {
+            "EPATITE C CRONICA": []
+        },
+        "sofosbuvirvelpatasvirvoxilaprevi": {
+            "EPATITE C CRONICA": []
+        },
+        "sonidegib": {
+            "CARCINOMA BASOCELLULARE": []
+        },
+        "sotatercept": {
+            "IPERTENSIONE ARTERIOSA POLMONARE": [
+                "NCT05818137",
+                "NCT04811092",
+                "NCT04896008",
+                "NCT04576988"
+            ]
+        },
+        "sotorasib": {
+            "CARCINOMA POLMONARE NON A PICCOLE CELLULE": []
+        },
+        "spesolimab": {
+            "PSORIASI PUSTOLOSA GENERALIZZATA": [
+                "NCT05200247"
+            ]
+        },
+        "sutimlimab": {
+            "ANEMIA EMOLITICA IN CAD": [
+                "NCT05132127"
+            ]
+        },
+        "tabelecleucel": {
+            "MALATTIA LINFOPROLIFERATIVA POST-TRAPIANTO EBV+": []
+        },
+        "tafamidis": {
+            "AMILOIDOSI": [
+                "NCT01435655",
+                "NCT00791492",
+                "NCT00409175"
+            ],
+            "AMILOIDOSI CARDIACA DA TTR": [
+                "NCT00935012"
+            ]
+        },
+        "tafasitamab": {
+            "LINFOMA NON-HODGKIN (LNH) A CELLULE B AGGRESSIVO": []
+        },
+        "tagraxofusp": {
+            "NEOPLASIA A CELLULE DENDRITICHE PLASMACITOIDI BLASTICHE": []
+        },
+        "talazoparib": {
+            "CARCINOMA MAMMARIO": [],
+            "CARCINOMA PROSTATICO": []
+        },
+        "talquetamab": {
+            "MIELOMA MULTIPLO": []
+        },
+        "teclistamab": {
+            "MIELOMA MULTIPLO": []
+        },
+        "tedizolid": {
+            "INFEZIONE": []
+        },
+        "tepotinib": {
+            "CARCINOMA POLMONARE NON A PICCOLE CELLULE": []
+        },
+        "tisagenlecleucel": {
+            "LEUCEMIA LINFOBLASTICA ACUTA (LLA)": [],
+            "LINFOMA NON HODGKIN FOLLICOLARE": [],
+            "LINFOMA NON-HODGKIN (LNH) A CELLULE B AGGRESSIVO": []
+        },
+        "tislelizumab": {
+            "ADENOCARCINOMA DELLO STOMACO O DELLA GIUNZIONE GASTROESOFAGEA": [],
+            "CARCINOMA SQUAMOSO DELL'ESOFAGO": [
+                "NCT03957590"
+            ]
+        },
+        "tixagevimabcilgavimab": {
+            "COVID-19": [
+                "NCT05780437",
+                "NCT04625972",
+                "NCT04723394"
+            ]
+        },
+        "tofersen": {
+            "SCLEROSI LATERALE AMIOTROFICA": [
+                "NCT03070119"
+            ]
+        },
+        "trametini": {
+            "MELANOMA ADIUVANTE": [
+                "NCT03551626"
+            ],
+            "MELANOMA METASTATICO": [
+                "NCT03551626"
+            ]
+        },
+        "trametinib": {
+            "GLIOMA A BASSO GRADO": [],
+            "GLIOMA AD ALTO GRADO": []
+        },
+        "trastuzumabderuxtecan": {
+            "ADENOCARCINOMA DELLO STOMACO, GIUNZIONE ED ESOFAGO": [],
+            "CARCINOMA MAMMARIO": [
+                "NCT05950945",
+                "NCT04739761"
+            ]
+        },
+        "trastuzumabemtansine": {
+            "CARCINOMA MAMMARIO STADIO INIZIALE": [
+                "NCT01702571"
+            ]
+        },
+        "tucatinib": {
+            "CARCINOMA MAMMARIO": []
+        },
+        "velmanasealfa": {
+            "ALFA-MANNOSIDOSI": []
+        },
+        "venetoclax": {
+            "LEUCEMIA LINFATICA CRONICA": [
+                "NCT07024706",
+                "NCT04895436",
+                "NCT04758975",
+                "NCT03406156",
+                "NCT02756611",
+                "NCT02980731"
+            ],
+            "LEUCEMIA MIELOIDE ACUTA": [
+                "NCT06852222",
+                "NCT05079230",
+                "NCT03941964"
+            ]
+        },
+        "vericiguat": {
+            "INSUFFICIENZA CARDIACA CRONICA SINTOMATICA": [
+                "NCT05093933",
+                "NCT02861534"
+            ]
+        },
+        "volanesorsen": {
+            "SINDROME DA CHILOMICRONEMIA FAMILIARE": [
+                "NCT02211209",
+                "NCT02658175"
+            ]
+        },
+        "vorasidenib": {
+            "GLIOMA A BASSO GRADO": [
+                "NCT06809322",
+                "NCT04164901"
+            ]
+        },
+        "voretigenenaparvovec": {
+            "DISTROFIA RETINICA EREDITARIA DA MUTAZIONI DI RPE65": [
+                "NCT00999609"
+            ]
+        },
+        "vosoritide": {
+            "ACONDROPLASIA": [
+                "NCT03197766"
+            ]
+        },
+        "vutrisiran": {
+            "AMILOIDOSI CARDIACA DA TTR": [
+                "NCT04153149"
+            ]
+        },
+        "zanidatamab": {
+            "BTC/COLANGIOCARCINOMA": []
+        },
+        "zanubrutinib": {
+            "LEUCEMIA LINFATICA CRONICA": [],
+            "LINFOMA DELLA ZONA MARGINALE": [],
+            "MACROGLOBULINEMIA DI WALDENSTROM": []
+        },
+        "zilucoplan": {
+            "MIASTENIA GRAVIS GENERALIZZATA": [
+                "NCT06055959",
+                "NCT06471361",
+                "NCT05514873",
+                "NCT04115293"
+            ]
+        },
+        "aficamten": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": [
+                "NCT05186818"
+            ]
+        },
+        "aprocitentan": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": []
+        },
+        "aumolertinib": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": []
+        },
+        "belumosudil": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": [
+                "NCT06082037"
+            ]
+        },
+        "beremagenegeperpavec": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": [
+                "NCT04491604"
+            ]
+        },
+        "bevacizumabgamma": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": []
+        },
+        "brensocatib": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": [
+                "NCT04817332"
+            ]
+        },
+        "camizestrant": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": []
+        },
+        "catumaxomab": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": []
+        },
+        "cellulecdderivatedacordoneombelicaledidorocubicelallogenicononespanse": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": []
+        },
+        "clascoterone": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": [
+                "NCT02608476",
+                "NCT02608450",
+                "NCT02682264"
+            ]
+        },
+        "clesrovimab": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": [
+                "NCT04767373"
+            ]
+        },
+        "complessodicoordinazionedelcitratoferrico": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": [
+                "NCT05085275",
+                "NCT02268994"
+            ]
+        },
+        "dasiglucagone": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": [
+                "NCT05378672",
+                "NCT03777176",
+                "NCT03688711"
+            ]
+        },
+        "datopotamabderuxtecan": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": [
+                "NCT05489211"
+            ]
+        },
+        "depemokimab": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": [
+                "NCT06961214",
+                "NCT06979323",
+                "NCT05243680",
+                "NCT05274750",
+                "NCT05281523",
+                "NCT04719832",
+                "NCT04718103"
+            ]
+        },
+        "deutetrabenazine": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": [
+                "NCT04200352",
+                "NCT03813238",
+                "NCT03452943",
+                "NCT01897896",
+                "NCT02195700"
+            ]
+        },
+        "deutivacaftortezacaftorvanzacaftor": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": []
+        },
+        "donanemab": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": [
+                "NCT04437511"
+            ]
+        },
+        "donidalorsen": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": [
+                "NCT07298447"
+            ]
+        },
+        "doxecitinadoxribtimina": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": []
+        },
+        "efbemalenograstimalfa": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": [
+                "NCT02872103"
+            ]
+        },
+        "elinzanetant": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": [
+                "NCT05587296",
+                "NCT05099159",
+                "NCT05042362",
+                "NCT05030584"
+            ]
+        },
+        "ensitrelvir": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": [
+                "NCT05305547",
+                "NCT05897541",
+                "NCT05605093"
+            ]
+        },
+        "estetrolo": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": []
+        },
+        "etuvetidigeneautotemcel": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": []
+        },
+        "fezolinetant": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": []
+        },
+        "fidanacogeneelaparvovec": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": [
+                "NCT03861273"
+            ]
+        },
+        "flortaucipirf": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": [
+                "NCT02016560",
+                "NCT03901092",
+                "NCT02516046",
+                "NCT03901105"
+            ]
+        },
+        "gadopiclenol": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": []
+        },
+        "ganaxolone": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": [
+                "NCT05604170",
+                "NCT05323734",
+                "NCT04391569",
+                "NCT02519439",
+                "NCT03572933"
+            ]
+        },
+        "gefapixant": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": [
+                "NCT04193176",
+                "NCT04193202"
+            ]
+        },
+        "icotrokinracloridrato": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": [
+                "NCT06295692",
+                "NCT06095102"
+            ]
+        },
+        "imetelstat": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": []
+        },
+        "imlunestrant": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": []
+        },
+        "inavolisib": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": [
+                "NCT06790693",
+                "NCT07405801",
+                "NCT04191499"
+            ]
+        },
+        "insulinaefsitoraalfa": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": []
+        },
+        "insulinaicodecsemaglutide": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": []
+        },
+        "lecanemab": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": []
+        },
+        "leniolisib": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": []
+        },
+        "leriglitazone": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": []
+        },
+        "lerodalcibep": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": [
+                "NCT04797104"
+            ]
+        },
+        "levacetilleucina": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": []
+        },
+        "linvoseltamab": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": []
+        },
+        "lurbinectedina": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": [
+                "NCT07328425"
+            ]
+        },
+        "macitentantadalafil": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": []
+        },
+        "mavorixafor": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": [
+                "NCT06056297"
+            ]
+        },
+        "mirdametinib": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": []
+        },
+        "nadofaragenefiradenovec": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": []
+        },
+        "nerandomilast": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": [
+                "NCT07540988",
+                "NCT07497087",
+                "NCT07201922"
+            ]
+        },
+        "nipocalimab": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": [
+                "NCT05912517",
+                "NCT07438496"
+            ]
+        },
+        "niraparibabirateroneacetato": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": []
+        },
+        "nirogacestat": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": [
+                "NCT07176689"
+            ]
+        },
+        "nogapendekinalfainbakicept": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": []
+        },
+        "obecabtageneautoleucel": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": []
+        },
+        "obicetrapib": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": [
+                "NCT05142722",
+                "NCT05425745"
+            ]
+        },
+        "obicetrapibezetimibe": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": []
+        },
+        "odronextamab": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": []
+        },
+        "olezarsen": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": []
+        },
+        "paltusotina": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": [
+                "NCT05192382",
+                "NCT04837040"
+            ]
+        },
+        "pegunigalsidasealfa": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": [
+                "NCT03566017",
+                "NCT03180840",
+                "NCT03018730"
+            ]
+        },
+        "piflufolastatf": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": [
+                "NCT02981368",
+                "NCT03739684"
+            ]
+        },
+        "plozasiran": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": []
+        },
+        "rdesatercfp": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": []
+        },
+        "remibrutinib": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": [
+                "NCT07681271",
+                "NCT07225504",
+                "NCT05795153",
+                "NCT05032157",
+                "NCT05048342",
+                "NCT05030311"
+            ]
+        },
+        "repotrectinib": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": [
+                "NCT04094610",
+                "NCT03093116"
+            ]
+        },
+        "resmetirom": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": []
+        },
+        "rezafungin": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": []
+        },
+        "rilzabrutinib": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": [
+                "NCT06975865",
+                "NCT07086976",
+                "NCT07007962",
+                "NCT07190196",
+                "NCT04562766",
+                "NCT03762265"
+            ]
+        },
+        "sebetralstat": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": []
+        },
+        "sepiapterina": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": []
+        },
+        "sipavibart": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": []
+        },
+        "sparsentan": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": [
+                "NCT05003986"
+            ]
+        },
+        "sugemalimab": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": []
+        },
+        "tarlatamab": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": [
+                "NCT07203053"
+            ]
+        },
+        "tegomilfumarato": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": []
+        },
+        "teplizumab": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": [
+                "NCT07088068",
+                "NCT03875729"
+            ]
+        },
+        "teprotumumab": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": [
+                "NCT03461211"
+            ]
+        },
+        "tiratricolo": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": []
+        },
+        "tisotumabvedotin": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": []
+        },
+        "tolebrutinib": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": []
+        },
+        "toripalimab": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": [
+                "NCT03829969"
+            ]
+        },
+        "tovorafenib": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": []
+        },
+        "trenibotulinumtoxine": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": [
+                "NCT05248893",
+                "NCT05248867"
+            ]
+        },
+        "trofinetide": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": [
+                "NCT04776746",
+                "NCT04988867",
+                "NCT04279314",
+                "NCT04181723"
+            ]
+        },
+        "vadadustat": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": [
+                "NCT03461146",
+                "NCT03402386"
+            ]
+        },
+        "vibegron": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": [
+                "NCT04103450",
+                "NCT03902080"
+            ]
+        },
+        "vilobelimab": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": []
+        },
+        "vimseltinib": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": [
+                "NCT05059262"
+            ]
+        },
+        "zapomeran": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": []
+        },
+        "zolbetuximab": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": [
+                "NCT03504397",
+                "NCT03653507"
+            ]
+        },
+        "zuranolone": {
+            "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": [
+                "NCT03864614",
+                "NCT04442490",
+                "NCT04442503",
+                "NCT03771664"
+            ]
+        }
+    }
+}

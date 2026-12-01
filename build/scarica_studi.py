@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Costruisce app/studi.json a partire dall'API pubblica di ClinicalTrials.gov.
 
-Uso:  python build/scarica_studi.py
+Uso:  python build/scarica_studi.py     (una richiesta per molecola: con circa 290 molecole servono 10-15 minuti)
 
 Cerca le molecole elencate in build/studi_config.json, filtra gli studi e salva SOLO i codici (NCT):
 per tutto il resto l'app rimanda al sito del registro. Gli altri campi scaricati servono solo ai
@@ -21,7 +21,8 @@ from datetime import date
 
 API = "https://clinicaltrials.gov/api/v2/"
 PAUSA = 1.2          # secondi tra una richiesta e l'altra
-MASSIMO = 3          # codici salvati per gruppo
+TENTATIVI = 3        # se la rete o il registro non rispondono si riprova, con pause piu' lunghe
+MASSIMO = 5          # codici salvati per gruppo
 PAGINE_MASSIME = 10  # oltre, ci si ferma con un errore invece di troncare in silenzio
 QUI = os.path.dirname(os.path.abspath(__file__))
 
@@ -46,16 +47,32 @@ def modulo(studio, nome):
 
 
 # ---------- Filtri ----------
+def componenti(nome):
+    """Le molecole di un nome: "a + b" indica un'associazione, servono entrambe."""
+    return [c.strip() for c in nome.split("+")]
+
+
 def molecola_studiata(studio, nomi):
-    """Vero se la molecola e' in un gruppo sperimentale, non solo nel gruppo di controllo."""
-    cercati = [norm(n) for n in nomi]
+    """Vero se la molecola e' in un gruppo sperimentale, non solo nel gruppo di controllo.
+
+    Le molecole di un'associazione devono essere nello stesso gruppo. I nomi alternativi del registro
+    (otherNames) non si usano: a volte elencano farmaci diversi della stessa categoria.
+    """
     for g in modulo(studio, "armsInterventionsModule").get("armGroups", []):
         if g.get("type") != "EXPERIMENTAL":
             continue
-        for nome in g.get("interventionNames", []):
-            if any(re.search(r"\b" + re.escape(c) + r"\b", norm(nome)) for c in cercati):
+        testi = [norm(nome) for nome in g.get("interventionNames", [])]
+        for nome in nomi:
+            if all(any(re.search(r"\b" + re.escape(norm(c)) + r"\b", t) for t in testi) for c in componenti(nome)):
                 return True
     return False
+
+
+def nel_titolo(studio, nomi):
+    """Vero se un titolo nomina la molecola. Altrimenti puo' essere solo una terapia di base in uno studio su altro."""
+    ident = modulo(studio, "identificationModule")
+    titoli = norm(ident.get("briefTitle", "") + " . " + ident.get("officialTitle", ""))
+    return any(re.search(r"\b" + re.escape(norm(c)) + r"\b", titoli) for nome in nomi for c in componenti(nome))
 
 
 def malattia_corrisponde(studio, termini):
@@ -89,7 +106,7 @@ def seleziona(studi, nomi, termini, ammesso):
     """(studi ammessi, {motivo: quanti}). Gli esclusi pertinenti servono solo al riepilogo a terminale."""
     validi, esclusi = [], {}
     for s in studi:
-        if not (molecola_studiata(s, nomi) and malattia_corrisponde(s, termini) and ammesso(s)):
+        if not (molecola_studiata(s, nomi) and nel_titolo(s, nomi) and malattia_corrisponde(s, termini) and ammesso(s)):
             continue
         motivo = motivo_esclusione(s)
         if motivo:
@@ -117,20 +134,30 @@ def scegli(studi, massimo=MASSIMO):
                   reverse=True)[:massimo]
 
 
+# Nome del gruppo, filtro per il registro e controllo sullo studio ricevuto
+GRUPPI = (("aperti", "SEARCH[Location](AREA[LocationCountry]Italy AND AREA[LocationStatus]RECRUITING)", recluta_in_italia),
+          ("risultati", "AREA[Phase]PHASE3 AND AREA[HasResults]true", fase3_con_risultati))
+
+
 # ---------- Rete e file ----------
 def chiama(percorso, **parametri):
-    time.sleep(PAUSA)
     url = API + percorso + ("?" + urllib.parse.urlencode(parametri) if parametri else "")
     richiesta = urllib.request.Request(url, headers={"Accept": "application/json"})
-    with urllib.request.urlopen(richiesta, timeout=40) as r:
-        return json.load(r)
+    for tentativo in range(1, TENTATIVI + 1):
+        time.sleep(PAUSA * tentativo ** 2)
+        try:
+            with urllib.request.urlopen(richiesta, timeout=40) as r:
+                return json.load(r)
+        except OSError:
+            if tentativo == TENTATIVI:
+                raise
 
 
-def cerca(nomi, termini, filtro):
-    parametri = {"query.intr": " OR ".join('"%s"' % n for n in nomi), "pageSize": "200",
-                 "filter.advanced": "AREA[StudyType]INTERVENTIONAL AND " + filtro, "fields": ",".join(CAMPI)}
-    if termini:
-        parametri["query.cond"] = " OR ".join('"%s"' % t for t in termini)
+def cerca(nomi):
+    """Una sola ricerca per molecola, valida per tutti i gruppi: le malattie si filtrano dopo."""
+    parametri = {"query.intr": " OR ".join("(" + " AND ".join('"%s"' % c for c in componenti(n)) + ")" for n in nomi),
+                 "filter.advanced": "AREA[StudyType]INTERVENTIONAL AND (" + " OR ".join("(%s)" % g[1] for g in GRUPPI) + ")",
+                 "pageSize": "200", "fields": ",".join(CAMPI)}
     studi = []
     for _ in range(PAGINE_MASSIME):
         pagina = chiama("studies", **parametri)
@@ -146,22 +173,21 @@ def costruisci():
         conf = json.load(f)
     with open(os.path.join(QUI, "..", "app", "data.json"), encoding="utf-8") as f:
         principi = {p["chiave"]: p for p in json.load(f)["principi_attivi"]}
+    ignote = [m for m in conf["molecole"] if m not in principi]
+    if ignote:
+        sys.exit("Molecole non presenti in data.json: " + ", ".join(ignote))
     versione = chiama("version")["dataTimestamp"]
     uscita = {}
-    gruppi = (("aperti", "SEARCH[Location](AREA[LocationCountry]Italy AND AREA[LocationStatus]RECRUITING)", recluta_in_italia),
-              ("risultati", "AREA[Phase]PHASE3 AND AREA[HasResults]true", fase3_con_risultati))
     for chiave, nomi in conf["molecole"].items():
-        if chiave not in principi:
-            sys.exit("Molecola non presente in data.json: " + chiave)
+        studi = cerca(nomi)
         for pat in principi[chiave]["patologie"]:
             nome = pat["patologia"]
             if nome not in conf["malattie"]:
-                print("  DA TRADURRE, non cercata:", nome)
+                print("  NON CERCATA, manca nella tabella: %s, %s" % (chiave, nome))
                 continue
-            termini = conf["malattie"][nome]
             codici, riepilogo = [], []
-            for gruppo, filtro, ammesso in gruppi:
-                validi, esclusi = seleziona(cerca(nomi, termini, filtro), nomi, termini, ammesso)
+            for gruppo, _, ammesso in GRUPPI:
+                validi, esclusi = seleziona(studi, nomi, conf["malattie"][nome], ammesso)
                 for s in scegli(validi):
                     nct = modulo(s, "identificationModule")["nctId"]
                     if nct not in codici:
@@ -182,7 +208,7 @@ def aggiorna_file(percorso, costruttore):
         return False
     parziale = percorso + ".parziale"
     with open(parziale, "w", encoding="utf-8") as f:
-        json.dump(dati, f, ensure_ascii=False, separators=(",", ":"))
+        json.dump(dati, f, ensure_ascii=False, indent=4)
     os.replace(parziale, percorso)
     return True
 

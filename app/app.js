@@ -701,14 +701,14 @@
     var card = el("section", { class: "card", "aria-labelledby": "titolo-studi" }, [el("h2", { id: "titolo-studi", text: "Studi clinici" })]);
     if (codici.length) {
       card.appendChild(el("p", { text: codici.length === 1 ?
-        "Abbiamo trovato uno studio clinico collegato a questa terapia. Ecco il codice:" :
-        "Abbiamo trovato " + codici.length + " studi clinici collegati a questa terapia. Ecco i codici:" }));
+        "Ecco il codice di uno studio clinico collegato a questa terapia:" :
+        "Ecco i codici di alcuni studi clinici collegati a questa terapia:" }));
       card.appendChild(el("ul", { class: "codici-studi", "aria-label": "Codici degli studi clinici" }, codici.map(function (c) {
         return el("li", { text: c });
       })));
       card.appendChild(el("p", null, ["Per saperne di più apri ", linkEsterno("https://clinicaltrials.gov/", "ClinicalTrials.gov"),
         ", un registro pubblico di studi clinici (in inglese), e cerca lì il codice."]));
-      card.appendChild(el("p", { class: "nota", text: "L'elenco può non essere completo e può comprendere studi già conclusi." }));
+      card.appendChild(el("p", { class: "nota", text: "L'elenco può non essere completo. Può comprendere studi già conclusi, su un altro stadio della malattia o su malattie diverse dalla tua." }));
       card.appendChild(el("p", { class: "nota", text: "Fonte dei codici: ClinicalTrials.gov, dati del registro al " + dataIt(STUDI.dati_registro) + "." }));
     } else {
       card.appendChild(el("p", { text: "Per questa terapia non abbiamo codici di studi clinici da mostrarti. Non vuol dire che non ce ne siano." }));
