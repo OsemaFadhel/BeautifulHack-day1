@@ -418,3 +418,5 @@ dump.rdb
 *.7z
 
 rules.txt
+
+dati_grezzi/
