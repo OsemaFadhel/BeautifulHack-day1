@@ -1,5 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
-  <rect x="0" y="0" width="48" height="48" rx="11" fill="#0b5c5c"/>
-  <circle cx="24" cy="24" r="13" fill="none" stroke="#fff" stroke-width="4"/>
-  <path d="M16.5 24.5 22 30 32 18.5" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 88" width="880" height="880">
+<title>Cum Cura</title>
+<rect width="88" height="88" fill="#FFFFFF"/>
+<g transform="translate(7 11.3) scale(0.74)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M25.2 44 V52 A24.4 24.4 0 0 0 49.6 76.4 H48.7" stroke="#FFFFFF" stroke-width="12.60"/><path d="M25.2 44 V52 A24.4 24.4 0 0 0 49.6 76.4 H48.7" stroke="#0039A6" stroke-width="10.8"/>
+<path d="M37.6 22 V52 A12.0 12.0 0 0 0 49.6 64.0 H48.7" stroke="#FFFFFF" stroke-width="12.60"/><path d="M37.6 22 V52 A12.0 12.0 0 0 0 49.6 64.0 H48.7" stroke="#0039A6" stroke-width="10.8"/>
+<path d="M62.4 16 V52 A12.0 12.0 0 0 1 50.4 64.0 H51.3" stroke="#FFFFFF" stroke-width="12.60"/><path d="M62.4 16 V52 A12.0 12.0 0 0 1 50.4 64.0 H51.3" stroke="#0039A6" stroke-width="10.8"/>
+<path d="M74.8 28 V52 A24.4 24.4 0 0 1 50.4 76.4 H51.3" stroke="#FFFFFF" stroke-width="12.60"/><path d="M74.8 28 V52 A24.4 24.4 0 0 1 50.4 76.4 H51.3" stroke="#0039A6" stroke-width="10.8"/>
+<path d="M50 12 V51.6" stroke="#FFFFFF" stroke-width="12.60"/><path d="M50 12 V51.6" stroke="#0039A6" stroke-width="10.8"/>
+</g></svg>

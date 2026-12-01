@@ -99,7 +99,7 @@ button:focus-visible, a:focus-visible { box-shadow: 0 0 0 5px #fff; }
   color: #fff; text-decoration: none;
 }
 .marchio:hover { color: #fff; }
-.logo { width: 3rem; height: 3rem; flex: none; }
+.logo { width: 3rem; height: 3rem; flex: none; border-radius: 25%; }
 .marchio .nome { font-size: 1.5rem; font-weight: 700; line-height: 1.1; display: block; }
 .marchio .tagline { font-size: 0.95rem; opacity: 0.95; display: block; margin-top: 0.15rem; }
 @media (min-width: 768px) {

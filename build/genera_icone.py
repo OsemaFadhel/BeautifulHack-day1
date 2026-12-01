@@ -2,7 +2,7 @@
 """Genera le icone della PWA (SVG e PNG 192/512) senza librerie esterne.
 
 Uso: python build/genera_icone.py
-Disegno: quadrato verde con angoli arrotondati, anello bianco e segno di spunta.
+Disegno: logo Cum Cura, cinque tratti blu su fondo bianco, ognuno con un filo bianco attorno.
 """
 import math
 import os
@@ -11,15 +11,33 @@ import zlib
 
 QUI = os.path.dirname(os.path.abspath(__file__))
 DEST = os.path.normpath(os.path.join(QUI, "..", "app", "icone"))
-VERDE = (0x0B, 0x5C, 0x5C)
+BLU = (0x00, 0x39, 0xA6)
 BIANCO = (255, 255, 255)
 
-SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
-  <rect x="0" y="0" width="48" height="48" rx="11" fill="#0b5c5c"/>
-  <circle cx="24" cy="24" r="13" fill="none" stroke="#fff" stroke-width="4"/>
-  <path d="M16.5 24.5 22 30 32 18.5" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>
+SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 88" width="880" height="880">
+<title>Cum Cura</title>
+<rect width="88" height="88" fill="#FFFFFF"/>
+<g transform="translate(7 11.3) scale(0.74)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M25.2 44 V52 A24.4 24.4 0 0 0 49.6 76.4 H48.7" stroke="#FFFFFF" stroke-width="12.60"/><path d="M25.2 44 V52 A24.4 24.4 0 0 0 49.6 76.4 H48.7" stroke="#0039A6" stroke-width="10.8"/>
+<path d="M37.6 22 V52 A12.0 12.0 0 0 0 49.6 64.0 H48.7" stroke="#FFFFFF" stroke-width="12.60"/><path d="M37.6 22 V52 A12.0 12.0 0 0 0 49.6 64.0 H48.7" stroke="#0039A6" stroke-width="10.8"/>
+<path d="M62.4 16 V52 A12.0 12.0 0 0 1 50.4 64.0 H51.3" stroke="#FFFFFF" stroke-width="12.60"/><path d="M62.4 16 V52 A12.0 12.0 0 0 1 50.4 64.0 H51.3" stroke="#0039A6" stroke-width="10.8"/>
+<path d="M74.8 28 V52 A24.4 24.4 0 0 1 50.4 76.4 H51.3" stroke="#FFFFFF" stroke-width="12.60"/><path d="M74.8 28 V52 A24.4 24.4 0 0 1 50.4 76.4 H51.3" stroke="#0039A6" stroke-width="10.8"/>
+<path d="M50 12 V51.6" stroke="#FFFFFF" stroke-width="12.60"/><path d="M50 12 V51.6" stroke="#0039A6" stroke-width="10.8"/>
+</g></svg>
 """
+
+# Stessa geometria dell'SVG: riquadro 88, gruppo spostato di (7, 11.3) e scalato di 0.74
+LATO, DX, DY, SCALA = 88.0, 7.0, 11.3, 0.74
+MEZZO_FILO, MEZZO_TRATTO = 12.60 / 2, 10.8 / 2
+# Tratti nell'ordine di disegno: (x, y iniziale, y finale, curva).
+# curva = (centro x, raggio, x finale): quarto di cerchio verso il basso, poi il breve tratto orizzontale.
+TRATTI = [
+    (25.2, 44.0, 52.0, (49.6, 24.4, 48.7)),
+    (37.6, 22.0, 52.0, (49.6, 12.0, 48.7)),
+    (62.4, 16.0, 52.0, (50.4, 12.0, 51.3)),
+    (74.8, 28.0, 52.0, (50.4, 24.4, 51.3)),
+    (50.0, 12.0, 51.6, None),
+]
 
 
 def dist_segmento(px, py, ax, ay, bx, by):
@@ -29,24 +47,30 @@ def dist_segmento(px, py, ax, ay, bx, by):
     return math.hypot(px - (ax + t * vx), py - (ay + t * vy))
 
 
+def dist_tratto(px, py, x, y0, y1, curva):
+    d = dist_segmento(px, py, x, y0, x, y1)
+    if curva:
+        cx, r, xf = curva
+        # quarto di cerchio: sotto il centro, dal lato del tratto verticale
+        if py >= y1 and (px - cx) * (x - cx) >= 0:
+            d = min(d, abs(math.hypot(px - cx, py - y1) - r))
+        d = min(d, dist_segmento(px, py, cx, y1 + r, xf, y1 + r))
+    return d
+
+
 def pixel(x, y, n):
-    """Colore del pixel (x, y) per un'icona di lato n, coordinate in unita' 0..48."""
-    u = (x + 0.5) * 48.0 / n
-    v = (y + 0.5) * 48.0 / n
-    # quadrato arrotondato: fuori dagli angoli e' trasparente
-    r = 11.0
-    cx = min(max(u, r), 48 - r)
-    cy = min(max(v, r), 48 - r)
-    if math.hypot(u - cx, v - cy) > r:
-        return (0, 0, 0, 0)
-    # anello
-    d = math.hypot(u - 24, v - 24)
-    if 11.0 <= d <= 15.0:
-        return BIANCO + (255,)
-    # spunta
-    if dist_segmento(u, v, 16.5, 24.5, 22, 30) <= 2.0 or dist_segmento(u, v, 22, 30, 32, 18.5) <= 2.0:
-        return BIANCO + (255,)
-    return VERDE + (255,)
+    """Colore del pixel (x, y) per un'icona di lato n, con i bordi sfumati (antialias)."""
+    passo = LATO / n / SCALA  # lato di un pixel nelle coordinate del gruppo
+    px = ((x + 0.5) * LATO / n - DX) / SCALA
+    py = ((y + 0.5) * LATO / n - DY) / SCALA
+    colore = BIANCO
+    for tratto in TRATTI:
+        d = dist_tratto(px, py, *tratto)
+        for mezzo, tinta in ((MEZZO_FILO, BIANCO), (MEZZO_TRATTO, BLU)):
+            a = max(0.0, min(1.0, 0.5 + (mezzo - d) / passo))
+            if a:
+                colore = tuple(c + (t - c) * a for c, t in zip(colore, tinta))
+    return tuple(int(c + 0.5) for c in colore) + (255,)
 
 
 def png(n, path):
