@@ -1,4 +1,4 @@
-/* Dov'è la mia cura? - logica della pagina
+/* Cum Cura - logica della pagina
    JavaScript semplice, senza librerie. Nessun salvataggio, nessun tracciamento. */
 (function () {
   "use strict";
@@ -272,8 +272,8 @@
 
     function testata() {
       pagina++;
-      pdf.testo(M, 44, "Dov'è la mia cura?", 9, { bold: true, colore: NOTTE });
-      pdf.testo(M + P.larghezza("Dov'è la mia cura?", 9, true) + 4, 44, "· prospetto per il medico", 8, { colore: NOTTE });
+      pdf.testo(M, 44, "Cum Cura", 9, { bold: true, colore: NOTTE });
+      pdf.testo(M + P.larghezza("Cum Cura", 9, true) + 4, 44, "· prospetto per il medico", 8, { colore: NOTTE });
       var dx = "Stampato il " + oggi + " · dati AIFA";
       pdf.testo(L - M - P.larghezza(dx, 8), 44, dx, 8, { colore: NOTTE });
       pdf.linea(M, 50, L - M, 50, 1.5, BLU);
@@ -281,7 +281,7 @@
     }
     function piede() {
       pdf.linea(M, H - 40, L - M, H - 40, 0.5, "#999999");
-      pdf.testo(M, H - 29, "Dov'è la mia cura? · " + pa.principio_attivo + " · " + maiuscolaIniziale(pt.patologia) + " · " + nomeRegione(regione), 7.5, { colore: "#333333" });
+      pdf.testo(M, H - 29, "Cum Cura · " + pa.principio_attivo + " · " + maiuscolaIniziale(pt.patologia) + " · " + nomeRegione(regione), 7.5, { colore: "#333333" });
       var pg = "Pagina " + pagina;
       pdf.testo(L - M - P.larghezza(pg, 7.5), H - 29, pg, 7.5, { colore: "#333333" });
     }
@@ -428,7 +428,7 @@
   function scaricaPdf(pa, pt, regione, strutture, mesi) {
     var bytes = creaPdfProspetto(pa, pt, regione, strutture, mesi);
     var blob = new Blob([bytes], { type: "application/pdf" });
-    var nome = "dove-la-mia-cura-" + pa.chiave.slice(0, 30) + "-" + nomeRegione(regione).toLowerCase().replace(/[^a-z]+/g, "-") + ".pdf";
+    var nome = "cum cura-" + pa.chiave.slice(0, 30) + "-" + nomeRegione(regione).toLowerCase().replace(/[^a-z]+/g, "-") + ".pdf";
     var url = URL.createObjectURL(blob);
     var a = el("a", { href: url, download: nome });
     document.body.appendChild(a);
@@ -461,7 +461,7 @@
     if (navigator.share) {
       azioni.appendChild(el("button", { type: "button", class: "btn", text: "Condividi", onclick: function () {
         navigator.share({
-          title: "Dov'è la mia cura? " + pa.principio_attivo,
+          title: "Cum Cura: " + pa.principio_attivo,
           text: pa.principio_attivo + " · " + maiuscolaIniziale(pt.patologia) + " · " + nomeRegione(regione) + " (dati AIFA)",
           url: location.href
         }).catch(function () { /* condivisione annullata */ });
@@ -951,11 +951,11 @@
       el("tfoot", null, [el("tr", null, [el("td")])])
     ]);
     stampa.appendChild(layout);
-    stampa.appendChild(el("div", { class: "st-piede", text: "Dov'è la mia cura? · " + pa.principio_attivo + " · " + maiuscolaIniziale(pt.patologia) + " · " + nomeRegione(regione) + " · stampato il " + oggi }));
+    stampa.appendChild(el("div", { class: "st-piede", text: "Cum Cura · " + pa.principio_attivo + " · " + maiuscolaIniziale(pt.patologia) + " · " + nomeRegione(regione) + " · stampato il " + oggi }));
     stampa = corpo;
 
     stampa.appendChild(el("div", { class: "st-testata" }, [
-      el("span", null, [el("strong", { text: "Dov'è la mia cura?" }), " · prospetto per il medico"]),
+      el("span", null, [el("strong", { text: "Cum Cura" }), " · prospetto per il medico"]),
       el("span", { text: "Stampato il " + oggi + " · dati AIFA" })
     ]));
     stampa.appendChild(el("h1", { class: "st-titolo", text: pa.principio_attivo }));

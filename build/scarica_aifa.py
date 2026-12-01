@@ -24,7 +24,7 @@ from costruisci_dati import data_dal_nome
 
 SITO = "https://www.aifa.gov.it"
 PAGINA = SITO + "/liste-dei-farmaci"
-AGENTE = "dove-la-mia-cura/1.0"
+AGENTE = "cum cura/1.0"
 PAUSA = 1.0
 QUI = os.path.dirname(os.path.abspath(__file__))
 

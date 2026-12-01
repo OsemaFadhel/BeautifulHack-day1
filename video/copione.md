@@ -1,4 +1,4 @@
-# Copione del video "Dov'è la mia cura?"
+# Copione del video "Cum Cura"
 
 Sette scene. Per ogni scena: **Didascalia** (il testo che compare a schermo) e **Voce** (quello che
 legge la narratrice). La durata di ogni scena segue la voce.
@@ -25,7 +25,7 @@ sostituzione viene fatta solo sull'audio, a schermo resta la grafia corretta.
 
 **Didascalia:** Scrivi il principio attivo, il nome che leggi sulla prescrizione. Niente marchi, niente pubblicità.
 
-**Voce:** Dov'è la mia cura? le mette insieme per te. Primo passo: cerca la terapia. Scrivi il principio attivo, cioè il nome che leggi sulla prescrizione. Niente marchi, niente pubblicità.
+**Voce:** Cum Cura le mette insieme per te. Primo passo: cerca la terapia. Scrivi il principio attivo, cioè il nome che leggi sulla prescrizione. Niente marchi, niente pubblicità.
 
 ## Scena 4 · Passo 2, malattia e regione
 
@@ -49,7 +49,7 @@ sostituzione viene fatta solo sull'audio, a schermo resta la grafia corretta.
 
 **Didascalia:** Non prendiamo il posto del medico: ti aiutiamo ad arrivarci preparato. In emergenza chiama il 112.
 
-**Voce:** Dov'è la mia cura? cerca di metterti in collegamento con il tuo medico in maniera efficace: ti aiuta ad arrivarci preparato, con un prospetto da consultare insieme a lui, sulla base di dati ufficiali e attuali messi a disposizione dei cittadini dagli enti e dalle autorità pubbliche coinvolte nel processo di approvazione. Dati aperti di AIFA, codice aperto.
+**Voce:** Cum Cura cerca di metterti in collegamento con il tuo medico in maniera efficace: ti aiuta ad arrivarci preparato, con un prospetto da consultare insieme a lui, sulla base di dati ufficiali e attuali messi a disposizione dei cittadini dagli enti e dalle autorità pubbliche coinvolte nel processo di approvazione. Dati aperti di AIFA, codice aperto.
 
 ---
 

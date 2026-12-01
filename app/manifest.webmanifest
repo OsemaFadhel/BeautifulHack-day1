@@ -1,6 +1,6 @@
 {
-  "name": "Dov'è la mia cura?",
-  "short_name": "La mia cura",
+  "name": "Cum Cura",
+  "short_name": "Cum Cura",
   "description": "A che punto è il percorso pubblico di una nuova terapia e in quali strutture del Servizio sanitario della tua regione è prescrivibile. Dati aperti AIFA.",
   "lang": "it",
   "start_url": "./index.html",

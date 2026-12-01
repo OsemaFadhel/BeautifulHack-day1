@@ -10,7 +10,7 @@ Passi:
 
 Uso (Windows):
   python build/crea_video.py --ffmpeg "C:\\percorso\\ffmpeg.exe" [--chrome "..."] [--voce "Microsoft Elsa"]
-                             [--url file:///percorso/scene_video.html] [--out video/dove-la-mia-cura.mp4]
+                             [--url file:///percorso/scene_video.html] [--out video/cum cura.mp4]
 
 Le scene si aprono direttamente dal file: non serve un server locale.
 Solo libreria standard. Strumenti esterni: ffmpeg (GPL), Chrome, sintesi vocale di Windows.
@@ -37,7 +37,7 @@ NARRAZIONE = [
     "Il percorso ha quattro tappe: l'Europa autorizza il farmaco, il farmaco arriva in Italia, il Servizio "
     "sanitario decide di rimborsarlo, e infine le strutture della tua regione vengono abilitate a prescriverlo. "
     "Sono informazioni pubbliche. Ma stanno in quattro liste diverse, scritte per gli addetti ai lavori.",
-    "Dov'è la mia cura? le mette insieme per te. Primo passo: cerca la terapia. Scrivi il principio attivo, "
+    "Cum Cura le mette insieme per te. Primo passo: cerca la terapia. Scrivi il principio attivo, "
     "cioè il nome che leggi sulla prescrizione. Niente marchi, niente pubblicità.",
     "Secondo passo: scegli la malattia e la regione. Lo stesso farmaco può essere rimborsato per più malattie, "
     "con tempi diversi. La regione la scegli tu da un elenco: niente GPS, niente dati personali.",
@@ -46,7 +46,7 @@ NARRAZIONE = [
     "Non inventiamo il perché e non facciamo classifiche.",
     "Alla fine hai un foglio da portare al medico: le tappe, le strutture abilitate nella tua regione, le fonti "
     "e tre domande da fare durante il colloquio. Lo scarichi in PDF, anche senza rete.",
-    "Dov'è la mia cura? non prende il posto del medico: ti aiuta ad arrivarci preparato. Dati aperti di AIFA, "
+    "Cum Cura non prende il posto del medico: ti aiuta ad arrivarci preparato. Dati aperti di AIFA, "
     "codice aperto, nessun dato personale. In emergenza chiama il 112.",
 ]
 
@@ -179,7 +179,7 @@ def main():
     ap.add_argument("--voce", default=None, help="SAPI: 'Microsoft Elsa'; edge: 'it-IT-IsabellaNeural'")
     ap.add_argument("--motore", choices=["sapi", "edge"], default="sapi")
     ap.add_argument("--url", default=pathlib.Path(SCENE_HTML).as_uri())
-    ap.add_argument("--out", default=os.path.join(RADICE, "video", "dove-la-mia-cura.mp4"))
+    ap.add_argument("--out", default=os.path.join(RADICE, "video", "cum cura.mp4"))
     ap.add_argument("--senza-voce", action="store_true")
     ap.add_argument("--musica", default="auto", help="'auto' (sottofondo generato), 'impulso', 'disteso', 'no', oppure il percorso di un file audio")
     ap.add_argument("--volume-musica", type=float, default=0.16)
@@ -281,7 +281,7 @@ def main():
     print("Scritto", args.out, f"({sum(durate):.0f} s)")
 
     # 5. Copia nell'app, cosi' informazioni.html e video.html riproducono l'MP4 con l'audio
-    dest = os.path.join(RADICE, "app", "media", "dove-la-mia-cura.mp4")
+    dest = os.path.join(RADICE, "app", "media", "cum cura.mp4")
     os.makedirs(os.path.dirname(dest), exist_ok=True)
     shutil.copyfile(args.out, dest)
     # Immagine di anteprima del player: primo fotogramma della scena 1
