@@ -1,6 +1,6 @@
 /* Service worker: rende la pagina installabile e consultabile anche senza rete.
    Nessun dato dell'utente viene salvato: la cache contiene solo i file dell'app. */
-var VERSIONE = "cura-v22";
+var VERSIONE = "cura-v24";
 var FILE = [
   "./",
   "./index.html",
@@ -11,7 +11,6 @@ var FILE = [
   "./pdf.js",
   "./data.json",
   "./studi.json",
-  "./studi_spiegati.json",
   "./manifest.webmanifest",
   "./icone/icona.svg",
   "./icone/icona-192.png",

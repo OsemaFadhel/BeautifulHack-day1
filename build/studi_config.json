@@ -1,5 +1,5 @@
 {
-  "_nota": "Tabella curata a mano: nomi AIFA (italiano) -> termini del registro (inglese). Va rivista dal team. Cio' che non e' qui NON viene cercato e l'app lo dichiara.",
+  "_nota": "Tabella curata a mano: nomi AIFA (italiano) -> termini del registro (inglese). Va rivista dal team. Cio' che non e' qui NON viene cercato: l'app mostra solo un messaggio generico.",
   "molecole": {
     "donanemab": ["donanemab"],
     "asfotasealfa": ["asfotase alfa"],
@@ -23,9 +23,5 @@
     "CARCINOMA SQUAMOSO DELL'ESOFAGO": ["esophageal squamous", "oesophageal squamous", "escc"],
     "CARCINOMA UROTELIALE": ["urothelial", "bladder cancer", "transitional cell"],
     "LINFOMA DI HODGKIN": ["hodgkin"]
-  },
-  "condizioni_it": {
-    "alzheimer disease": "Malattia di Alzheimer",
-    "alzheimer s disease": "Malattia di Alzheimer"
   }
 }

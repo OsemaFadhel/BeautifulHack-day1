@@ -3,9 +3,9 @@
 
 Uso:  python build/scarica_studi.py
 
-Cerca le molecole elencate in build/studi_config.json, filtra gli studi e salva SOLO i campi
-strutturati che l'app spiega. Non scarica sponsor, criteri di idoneita', contatti, responsabili
-o risultati. Titoli e nomi dei gruppi servono solo ai filtri e non vengono salvati.
+Cerca le molecole elencate in build/studi_config.json, filtra gli studi e salva SOLO i codici (NCT):
+per tutto il resto l'app rimanda al sito del registro. Gli altri campi scaricati servono solo ai
+filtri e non vengono salvati. Non scarica sponsor, criteri di idoneita', contatti o risultati.
 
 Solo libreria standard. API documentata: https://clinicaltrials.gov/data-api/api
 Condizioni d'uso: https://clinicaltrials.gov/about-site/terms-conditions
@@ -21,26 +21,16 @@ from datetime import date
 
 API = "https://clinicaltrials.gov/api/v2/"
 PAUSA = 1.2          # secondi tra una richiesta e l'altra
-MASSIMO = 3          # studi mostrati per gruppo
+MASSIMO = 3          # codici salvati per gruppo
 PAGINE_MASSIME = 10  # oltre, ci si ferma con un errore invece di troncare in silenzio
 QUI = os.path.dirname(os.path.abspath(__file__))
 
 CAMPI = ["NCTId", "BriefTitle", "OfficialTitle", "OverallStatus", "StudyType", "Phase",
-         "StartDate", "StartDateType", "CompletionDate", "CompletionDateType",
-         "ResultsFirstPostDate", "LastUpdatePostDate", "EnrollmentInfo",
-         "DesignAllocation", "DesignPrimaryPurpose", "DesignMasking", "DesignWhoMasked",
-         "Condition", "InterventionName", "ArmGroupLabel", "ArmGroupType",
+         "LastUpdatePostDate", "DesignAllocation", "Condition", "ArmGroupLabel", "ArmGroupType",
          "ArmGroupInterventionName", "LocationCity", "LocationCountry", "LocationStatus", "HasResults"]
 
-CITTA_IT = {"rome": "Roma", "milan": "Milano", "turin": "Torino", "naples": "Napoli",
-            "florence": "Firenze", "genoa": "Genova", "venice": "Venezia", "padua": "Padova",
-            "padova": "Padova", "mantua": "Mantova", "syracuse": "Siracusa", "leghorn": "Livorno"}
-
-# Errori accertati nella fonte: sede "Essen, Italy" con CAP 00168 (Roma). Non si corregge, si toglie.
+# Errori accertati nella fonte: sede "Essen, Italy" con CAP 00168 (Roma). Non conta come sede italiana.
 CITTA_ERRATE = {"essen"}
-# Alcune sedi riportano anche la regione nel campo della citta' ("Napoli Campania")
-RE_REGIONE = re.compile(r"\s+(Abruzzo|Basilicata|Calabria|Campania|Lazio|Liguria|Lombardia|Marche|Molise|Piemonte|"
-                        r"Puglia|Sardegna|Sicilia|Toscana|Umbria|Veneto)$", re.I)
 
 RE_DOSAGGI = re.compile(r"\b(dos(e|es|ing|age|ages)|schedules?|intervals?)\b", re.I)
 RE_CONFRONTO = re.compile(r"\b(?:versus|vs\.?|compared (?:with|to)|comparing|head-to-head)(?!\s+(?:placebo|sham)\b)", re.I)
@@ -96,7 +86,7 @@ def motivo_esclusione(studio):
 
 
 def seleziona(studi, nomi, termini, ammesso):
-    """(studi ammessi, {motivo: quanti}). Conta solo gli esclusi pertinenti: l'app dichiara che esistono."""
+    """(studi ammessi, {motivo: quanti}). Gli esclusi pertinenti servono solo al riepilogo a terminale."""
     validi, esclusi = [], {}
     for s in studi:
         if not (molecola_studiata(s, nomi) and malattia_corrisponde(s, termini) and ammesso(s)):
@@ -109,60 +99,16 @@ def seleziona(studi, nomi, termini, ammesso):
     return validi, esclusi
 
 
-# ---------- Campi salvati ----------
-def citta_italiane(studio):
-    """Citta' italiane con lo stato della sede. Niente nomi delle sedi: possono contenere aziende."""
-    trovate = {}
-    for sede in modulo(studio, "contactsLocationsModule").get("locations", []):
-        citta = re.sub(r"\s+", " ", re.sub(r"[\d(].*$", "", (sede.get("city") or "").split(",")[0])).strip()
-        citta = RE_REGIONE.sub("", citta)
-        if sede.get("country") != "Italy" or not citta or citta.lower() in CITTA_ERRATE:
-            continue
-        citta = CITTA_IT.get(citta.lower(), citta.title() if citta.isupper() or citta.islower() else citta)
-        trovate[citta] = trovate.get(citta, False) or sede.get("status") == "RECRUITING"
-    return [{"citta": c, "recluta": trovate[c]} for c in sorted(trovate)]
-
-
 def recluta_in_italia(studio):
+    """Vero se lo studio recluta in almeno una sede italiana, senza contare le citta' errate."""
     return (modulo(studio, "statusModule").get("overallStatus") == "RECRUITING"
-            and any(c["recluta"] for c in citta_italiane(studio)))
+            and any(sede.get("country") == "Italy" and sede.get("status") == "RECRUITING"
+                    and norm(sede.get("city")).split(" ")[0] not in CITTA_ERRATE
+                    for sede in modulo(studio, "contactsLocationsModule").get("locations", [])))
 
 
 def fase3_con_risultati(studio):
     return "PHASE3" in modulo(studio, "designModule").get("phases", []) and bool(studio.get("hasResults"))
-
-
-def scheda(studio, traduzioni=None):
-    """Solo i campi spiegati dall'app. E' un elenco chiuso: cio' che non e' qui non esce."""
-    st, de = modulo(studio, "statusModule"), modulo(studio, "designModule")
-    info = de.get("designInfo", {})
-    cecita = info.get("maskingInfo", {})
-    iscritti = de.get("enrollmentInfo", {})
-    condizioni = []
-    for c in modulo(studio, "conditionsModule").get("conditions", []):
-        it = (traduzioni or {}).get(norm(c))
-        if it and it not in condizioni:
-            condizioni.append(it)
-    return {
-        "nct": modulo(studio, "identificationModule").get("nctId"),
-        "stato": st.get("overallStatus"),
-        "fasi": de.get("phases", []),
-        "scopo": info.get("primaryPurpose"),
-        "assegnazione": info.get("allocation"),
-        "cecita": cecita.get("masking"),
-        "chi_cecita": cecita.get("whoMasked", []),
-        "gruppi": sorted({g.get("type") for g in modulo(studio, "armsInterventionsModule").get("armGroups", []) if g.get("type")}),
-        "partecipanti": iscritti.get("count"),
-        "partecipanti_tipo": iscritti.get("type"),
-        "inizio": st.get("startDateStruct", {}).get("date"),
-        "inizio_tipo": st.get("startDateStruct", {}).get("type"),
-        "fine": st.get("completionDateStruct", {}).get("date"),
-        "fine_tipo": st.get("completionDateStruct", {}).get("type"),
-        "risultati_dal": st.get("resultsFirstPostDateStruct", {}).get("date"),
-        "aggiornato": st.get("lastUpdatePostDateStruct", {}).get("date"),
-        "condizioni": condizioni,
-        "citta": citta_italiane(studio),
-    }
 
 
 def scegli(studi, massimo=MASSIMO):
@@ -201,7 +147,7 @@ def costruisci():
     with open(os.path.join(QUI, "..", "app", "data.json"), encoding="utf-8") as f:
         principi = {p["chiave"]: p for p in json.load(f)["principi_attivi"]}
     versione = chiama("version")["dataTimestamp"]
-    uscita, schede = {}, {}
+    uscita = {}
     gruppi = (("aperti", "SEARCH[Location](AREA[LocationCountry]Italy AND AREA[LocationStatus]RECRUITING)", recluta_in_italia),
               ("risultati", "AREA[Phase]PHASE3 AND AREA[HasResults]true", fase3_con_risultati))
     for chiave, nomi in conf["molecole"].items():
@@ -213,19 +159,18 @@ def costruisci():
                 print("  DA TRADURRE, non cercata:", nome)
                 continue
             termini = conf["malattie"][nome]
-            voce = {}
+            codici, riepilogo = [], []
             for gruppo, filtro, ammesso in gruppi:
                 validi, esclusi = seleziona(cerca(nomi, termini, filtro), nomi, termini, ammesso)
-                scelti = [scheda(s, conf["condizioni_it"]) for s in scegli(validi)]
-                schede.update({s["nct"]: s for s in scelti})
-                voce[gruppo] = [s["nct"] for s in scelti]
-                voce["n_" + gruppo] = len(validi)
-                voce["esclusi_" + gruppo] = sum(esclusi.values())
-            uscita.setdefault(chiave, {})[nome] = voce
-            print("%-14s %-52s aperti %d (+%d esclusi)  risultati %d (+%d esclusi)" % (
-                chiave, nome[:52], voce["n_aperti"], voce["esclusi_aperti"], voce["n_risultati"], voce["esclusi_risultati"]))
+                for s in scegli(validi):
+                    nct = modulo(s, "identificationModule")["nctId"]
+                    if nct not in codici:
+                        codici.append(nct)
+                riepilogo.append("%s %d (+%d esclusi)" % (gruppo, len(validi), sum(esclusi.values())))
+            uscita.setdefault(chiave, {})[nome] = codici
+            print("%-14s %-52s %s" % (chiave, nome[:52], "  ".join(riepilogo)))
     return {"fonte": "ClinicalTrials.gov", "scaricato_il": date.today().isoformat(), "dati_registro": versione[:10],
-            "principi": uscita, "studi": schede}
+            "principi": uscita}
 
 
 def aggiorna_file(percorso, costruttore):

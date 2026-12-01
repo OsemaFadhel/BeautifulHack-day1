@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Produce il video esplicativo (MP4 1280x720) a partire da app/video.html.
+"""Produce il video esplicativo (MP4 1280x720) a partire da build/scene_video.html.
 
 Passi:
   1. voce narrante per ogni scena con la sintesi vocale di Windows (System.Speech, voce italiana);
@@ -10,14 +10,15 @@ Passi:
 
 Uso (Windows):
   python build/crea_video.py --ffmpeg "C:\\percorso\\ffmpeg.exe" [--chrome "..."] [--voce "Microsoft Elsa"]
-                             [--url http://localhost:8000/video.html] [--out video/dove-la-mia-cura.mp4]
+                             [--url file:///percorso/scene_video.html] [--out video/dove-la-mia-cura.mp4]
 
-Serve un server locale che serva la cartella app/ (es. cd app; python -m http.server 8000).
+Le scene si aprono direttamente dal file: non serve un server locale.
 Solo libreria standard. Strumenti esterni: ffmpeg (GPL), Chrome, sintesi vocale di Windows.
 """
 import argparse
 import html
 import os
+import pathlib
 import re
 import shutil
 import subprocess
@@ -52,7 +53,7 @@ NARRAZIONE = [
 VELOCITA = "+0%"   # edge-tts: velocita' di lettura (es. -8%, +5%)
 TONO = "+3Hz"      # edge-tts: tono (es. +0Hz, +4Hz)
 COPIONE = os.path.join(RADICE, "video", "copione.md")
-VIDEO_HTML = os.path.join(RADICE, "app", "video.html")
+SCENE_HTML = os.path.join(QUI, "scene_video.html")
 
 
 def leggi_copione(path):
@@ -83,10 +84,10 @@ def applica_pronunce(testo, pronunce):
 
 
 def aggiorna_didascalie(scene):
-    """Scrive le didascalie del copione dentro app/video.html, in ordine di scena."""
-    if not scene or not os.path.exists(VIDEO_HTML):
+    """Scrive le didascalie del copione dentro build/scene_video.html, in ordine di scena."""
+    if not scene or not os.path.exists(SCENE_HTML):
         return
-    s = open(VIDEO_HTML, encoding="utf-8").read()
+    s = open(SCENE_HTML, encoding="utf-8").read()
     parti = re.split(r'(<p class="didascalia">)(.*?)(</p>)', s, flags=re.S)
     # parti: [prima, apertura, testo, chiusura, ..., ultima]
     k = 0
@@ -94,7 +95,7 @@ def aggiorna_didascalie(scene):
         if k < len(scene) and scene[k]["didascalia"]:
             parti[i] = html.escape(scene[k]["didascalia"], quote=False)
         k += 1
-    open(VIDEO_HTML, "w", encoding="utf-8").write("".join(parti))
+    open(SCENE_HTML, "w", encoding="utf-8").write("".join(parti))
 
 
 def genera_musica(ffmpeg, lavoro):
@@ -177,7 +178,7 @@ def main():
     ap.add_argument("--chrome", default=r"C:\Program Files\Google\Chrome\Application\chrome.exe")
     ap.add_argument("--voce", default=None, help="SAPI: 'Microsoft Elsa'; edge: 'it-IT-IsabellaNeural'")
     ap.add_argument("--motore", choices=["sapi", "edge"], default="sapi")
-    ap.add_argument("--url", default="http://localhost:8000/video.html")
+    ap.add_argument("--url", default=pathlib.Path(SCENE_HTML).as_uri())
     ap.add_argument("--out", default=os.path.join(RADICE, "video", "dove-la-mia-cura.mp4"))
     ap.add_argument("--senza-voce", action="store_true")
     ap.add_argument("--musica", default="auto", help="'auto' (sottofondo generato), 'impulso', 'disteso', 'no', oppure il percorso di un file audio")
@@ -279,7 +280,7 @@ def main():
     shutil.rmtree(lavoro, ignore_errors=True)
     print("Scritto", args.out, f"({sum(durate):.0f} s)")
 
-    # 5. Copia nell'app, cosi' la pagina video.html riproduce l'MP4 con l'audio
+    # 5. Copia nell'app, cosi' informazioni.html e video.html riproducono l'MP4 con l'audio
     dest = os.path.join(RADICE, "app", "media", "dove-la-mia-cura.mp4")
     os.makedirs(os.path.dirname(dest), exist_ok=True)
     shutil.copyfile(args.out, dest)

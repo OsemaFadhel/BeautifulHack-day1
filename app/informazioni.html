@@ -22,9 +22,7 @@
     .esito-superata .stato { background: #fff; color: #00573a; border: 2px solid var(--successo); }
     .esito-corso .stato { background: var(--avviso-chiaro); color: #7a4a00; }
     .esito-no .stato { background: var(--neutro-chiaro); color: var(--titolo); }
-    .video-anteprima { display: flex; gap: 1rem; align-items: center; background: var(--titolo); color: #fff; border-radius: var(--raggio); padding: 1rem 1.25rem; margin: 1rem 0; flex-wrap: wrap; }
-    .video-anteprima p { margin: 0; flex: 1 1 16rem; }
-    .video-anteprima .btn { background: #fff; color: var(--titolo); border-color: #fff; }
+    .player { display: block; width: 100%; max-width: 56rem; margin: 1rem auto; border-radius: 12px; background: #000; box-shadow: 0 8px 32px rgba(0,0,0,0.25); aspect-ratio: 16 / 9; }
     details.domanda { border: 1px solid var(--bordo-chiaro); border-radius: var(--raggio); padding: 0 1rem; margin: 0.5rem 0; }
     details.domanda summary { font-weight: 600; color: var(--titolo); padding: 0.8rem 0; min-height: 2.75rem; }
     details.domanda p { margin: 0.25rem 0 0.9rem; }
@@ -39,7 +37,7 @@
     <div class="it-header-slim">
       <div class="contenitore">
         <span class="etichetta-proto">Prototipo non commerciale · Beautiful Hack 2026</span>
-        <ul class="strumenti"><li><a href="video.html">Guarda il video</a></li><li><a href="index.html">Torna alla ricerca</a></li></ul>
+        <ul class="strumenti"><li><a href="#video">Guarda il video</a></li><li><a href="index.html">Torna alla ricerca</a></li></ul>
       </div>
     </div>
     <div class="it-header-center">
@@ -61,10 +59,11 @@
       <h1>Come funziona</h1>
       <p class="intro">Quando una terapia viene approvata, non è detto che sia già disponibile: tra l'approvazione e la prima prescrizione possono passare mesi, a volte anni. Qui vedi a che punto è il percorso del tuo farmaco e dove, nella tua regione, può essere prescritto.</p>
 
-      <div class="video-anteprima">
-        <p><b>Preferisci guardare?</b> Il video racconta tutto in due minuti, con le didascalie.</p>
-        <a href="video.html" class="btn">Guarda il video</a>
-      </div>
+      <p><b>Preferisci guardare?</b> Il video racconta tutto in due minuti, con le didascalie.</p>
+      <video id="video" class="player" controls preload="metadata" playsinline poster="media/anteprima.jpg" aria-label="Video esplicativo con voce narrante">
+        <source src="media/dove-la-mia-cura.mp4" type="video/mp4">
+        <p>Il tuo browser non riproduce il video. <a href="media/dove-la-mia-cura.mp4">Scarica il file MP4</a>.</p>
+      </video>
 
       <h2>Tre passi</h2>
       <div class="passi-cards">
@@ -110,8 +109,8 @@
           <details class="domanda"><summary>Il mio farmaco è "in attesa". Posso fare qualcosa?</summary><p>Ti diciamo solo quello che le liste dicono: alla data indicata il rimborso non risulta ancora. Non sappiamo il perché e non lo inventiamo. La persona giusta a cui chiedere a che punto è la pratica è il tuo specialista.</p></details>
           <details class="domanda"><summary>Perché non trovo la mia malattia?</summary><p>Perché la malattia è indicata solo per i farmaci con registro di monitoraggio. Per gli altri mostriamo le indicazioni autorizzate nel loro insieme, senza distinguerle.</p></details>
           <details class="domanda"><summary>I dati sono aggiornati?</summary><p>Ogni tappa riporta la data della lista AIFA da cui viene. In fondo alla pagina trovi la data in cui abbiamo rigenerato tutti i dati.</p></details>
-          <details class="domanda"><summary>Quali studi clinici mostrate?</summary><p>Quelli che reclutano in almeno una sede italiana e quelli di fase 3 con risultati pubblicati, da ClinicalTrials.gov: al massimo tre per gruppo, dal più aggiornato. Non è una classifica. Per ora li abbiamo cercati solo per alcune terapie e malattie. Non mostriamo gli studi che possono riguardare confronti tra trattamenti o dosaggi: quando ci sono, ti diciamo quanti sono. La selezione è automatica e può sbagliare: parlane con lo specialista.</p></details>
-          <details class="domanda"><summary>Posso partecipare a uno studio?</summary><p>L'app non può dirtelo e non mostra i criteri di partecipazione. Annota il codice dello studio e parlane con il tuo specialista.</p></details>
+          <details class="domanda"><summary>Quali studi clinici mostrate?</summary><p>Mostriamo solo i codici, presi da ClinicalTrials.gov: riguardano studi che reclutano in almeno una sede italiana e studi di fase 3 con risultati pubblicati. Per saperne di più apri il sito (in inglese) e cerca lì il codice. La selezione è automatica e può sbagliare: parlane con lo specialista.</p></details>
+          <details class="domanda"><summary>Posso partecipare a uno studio?</summary><p>L'app non può dirtelo e non mostra i criteri di partecipazione. Non agire in autonomia: annota il codice dello studio e parlane con il tuo specialista.</p></details>
           <details class="domanda"><summary>Che cosa sapete di me?</summary><p>Niente. Non c'è un accesso, non usiamo la posizione e non registriamo le ricerche. L'app funziona anche senza rete, proprio perché tutto resta sul tuo telefono.</p></details>
         </div>
         <div>
@@ -139,7 +138,7 @@
       </div>
 
       <h2>Le fonti</h2>
-      <p>Le tappe e le strutture vengono dalle <a href="https://www.aifa.gov.it/liste-dei-farmaci" target="_blank" rel="noopener">Liste dei farmaci di AIFA</a>, licenza CC BY 4.0. Gli studi clinici vengono da <a href="https://clinicaltrials.gov/" target="_blank" rel="noopener">ClinicalTrials.gov</a>: la data dei dati e le modifiche fatte sono indicate nella pagina di ogni studio.</p>
+      <p>Le tappe e le strutture vengono dalle <a href="https://www.aifa.gov.it/liste-dei-farmaci" target="_blank" rel="noopener">Liste dei farmaci di AIFA</a>, licenza CC BY 4.0. I codici degli studi clinici vengono da <a href="https://clinicaltrials.gov/" target="_blank" rel="noopener">ClinicalTrials.gov</a>: accanto ai codici trovi la data dei dati. Dal registro non riportiamo altro.</p>
       <table class="fonti-tab">
         <thead><tr><th>Lista</th><th>Che cosa dà</th></tr></thead>
         <tbody>
@@ -147,7 +146,7 @@
           <tr><td>Registri e piani terapeutici attivi</td><td>Data del rimborso con registro e malattia (tappa 3)</td></tr>
           <tr><td>Classe A e Classe H per principio attivo</td><td>Rimborso senza registro (tappa 3)</td></tr>
           <tr><td>Strutture abilitate per regione</td><td>Elenco delle strutture del Servizio sanitario (tappa 4)</td></tr>
-          <tr><td>Registro ClinicalTrials.gov</td><td>Fase, stato, organizzazione, date e città italiane degli studi clinici</td></tr>
+          <tr><td>Registro ClinicalTrials.gov</td><td>Codici degli studi clinici</td></tr>
         </tbody>
       </table>
       <p><a href="index.html" class="btn btn-pieno">Cerca una terapia</a></p>
@@ -157,7 +156,7 @@
   <footer class="pie">
     <div class="contenitore">
       <p class="avviso"><strong>Queste informazioni non sostituiscono il medico.</strong> In emergenza chiama il 112.</p>
-      <p>Fonte dei dati: AIFA, Liste dei farmaci (licenza CC BY 4.0); studi clinici: ClinicalTrials.gov. Prototipo non commerciale per la challenge "Ultimo Miglio" di Beautiful Hack 2026. Codice: PolyForm Noncommercial 1.0.0. Testi e grafiche: CC BY-NC 4.0.</p>
+      <p>Fonte dei dati: AIFA, Liste dei farmaci (licenza CC BY 4.0); codici degli studi clinici: ClinicalTrials.gov. Prototipo non commerciale per la challenge "Ultimo Miglio" di Beautiful Hack 2026. Codice: PolyForm Noncommercial 1.0.0. Testi e grafiche: CC BY-NC 4.0.</p>
     </div>
   </footer>
 </body>

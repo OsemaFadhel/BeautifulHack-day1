@@ -465,27 +465,12 @@ details > :last-child { margin-bottom: 0.8rem; }
   .st-avviso { border: 1.5pt solid #000; padding: 5pt 7pt; margin-top: 8pt; font-size: 9.5pt; page-break-inside: avoid; break-inside: avoid; }
 
 /* Studi clinici */
-.card-studi h3 { margin: 1rem 0 0.4rem; font-size: 1rem; }
-.card .lista-studi { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
-.card .lista-studi li { margin: 0; }
-.lista-studi a {
-  display: grid; gap: 0.1rem; min-height: 44px; padding: 0.6rem 0.9rem; text-decoration: none;
-  border: 1px solid var(--primario); border-radius: var(--raggio); background: var(--sfondo);
+.card .codici-studi { list-style: none; margin: 0 0 1rem; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.card .codici-studi li {
+  margin: 0; padding: 0.3rem 0.75rem; border: 1px solid var(--bordo-chiaro); border-radius: var(--raggio);
+  font-weight: 600; color: var(--titolo); -webkit-user-select: all; user-select: all; /* un tocco seleziona tutto il codice */
 }
-.lista-studi a:hover { background: var(--primario-chiaro); }
-.lista-studi span { color: var(--testo); }
-.lista-studi small { color: var(--testo-secondario); }
 .avviso-studio { padding: 0.75rem 1rem; border-left: 4px solid var(--primario); background: var(--primario-chiarissimo); }
-.etichetta-bozza { display: inline-block; margin: 0 0 0.5rem; padding: 0.1rem 0.6rem; border-radius: var(--raggio); background: var(--avviso-chiaro); color: var(--testo); font-weight: 600; }
-.dati-studio { margin: 0; }
-.dati-studio dt { font-weight: 600; color: var(--titolo); margin-top: 0.75rem; }
-.dati-studio dd { margin: 0.1rem 0 0; }
-@media (min-width: 40rem) {
-  .dati-studio { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); column-gap: 1.5rem; }
-  .dati-studio dt { grid-column: 1; }
-  .dati-studio dd { grid-column: 2; }
-  .dati-studio dt + dd { margin-top: 0.75rem; }
-}
 
 @media print {
   html { font-size: 100%; }

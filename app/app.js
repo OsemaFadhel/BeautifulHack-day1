@@ -4,9 +4,7 @@
   "use strict";
 
   var DATI = null;
-  var STUDI = null;     // studi.json (ClinicalTrials.gov): facoltativo, senza l'app funziona lo stesso
-  var SPIEGATI = null;  // studi_spiegati.json: testi mostrati solo se approvati dal team
-  var BOZZE = /[?&]bozze=1(&|$)/.test(location.search);
+  var STUDI = null;     // studi.json: solo i codici degli studi (ClinicalTrials.gov). Facoltativo, senza l'app funziona lo stesso
   var schermata = document.getElementById("schermata");
   var annuncio = document.getElementById("annuncio");
   var barraMedico = document.getElementById("barra-medico");
@@ -688,183 +686,36 @@
   }
 
   // ---------- Studi clinici (ClinicalTrials.gov) ----------
-  var STATI_STUDIO = {
-    RECRUITING: "Recluta partecipanti", NOT_YET_RECRUITING: "Non recluta ancora", COMPLETED: "Concluso",
-    ACTIVE_NOT_RECRUITING: "In corso, non recluta", ENROLLING_BY_INVITATION: "Partecipazione solo su invito",
-    TERMINATED: "Terminato in anticipo", SUSPENDED: "Sospeso", UNKNOWN: "Stato non aggiornato nel registro"
-  };
-  var FASI = {
-    EARLY_PHASE1: ["1 iniziale", "Le primissime prove, su poche persone."],
-    PHASE1: ["1", "Le prime prove, di solito su poche persone: si valuta soprattutto la sicurezza."],
-    PHASE2: ["2", "Si studiano gli effetti della terapia sulla malattia e si continua a valutarne la sicurezza."],
-    PHASE3: ["3", "Coinvolge in genere più persone, per raccogliere altre informazioni su efficacia e sicurezza."],
-    PHASE4: ["4", "Si svolge dopo l'autorizzazione, per raccogliere altre informazioni sulla terapia."]
-  };
-  var SCOPI = { TREATMENT: "Studiare un trattamento", PREVENTION: "Studiare la prevenzione", DIAGNOSTIC: "Studiare la diagnosi", SUPPORTIVE_CARE: "Studiare le cure di supporto" };
-  var ASSEGNAZIONI = {
-    RANDOMIZED: "I partecipanti sono assegnati ai gruppi in modo casuale.",
-    NON_RANDOMIZED: "I partecipanti sono assegnati ai gruppi in modo non casuale.",
-    NA: "L'assegnazione a più gruppi non è prevista."
-  };
-  var CHI_NON_SA = { PARTICIPANT: "i partecipanti", INVESTIGATOR: "gli sperimentatori", CARE_PROVIDER: "chi assiste i partecipanti", OUTCOMES_ASSESSOR: "chi valuta i risultati" };
-  var CONTROLLI = {
-    PLACEBO_COMPARATOR: "Un gruppo riceve un placebo, cioè un prodotto senza principio attivo.",
-    SHAM_COMPARATOR: "Un gruppo riceve una procedura simulata, senza il trattamento in studio.",
-    NO_INTERVENTION: "Un gruppo non riceve il trattamento in studio."
-  };
-
-  // Il registro usa date complete (2020-06-19) o solo mese e anno (2028-11)
-  function dataStudio(iso) {
-    var p = (iso || "").split("-");
-    return p.length === 3 ? dataLunga(iso) : p.length === 2 ? MESI[parseInt(p[1], 10) - 1] + " " + p[0] : p[0];
-  }
-
+  // Solo i codici: per tutto il resto l'app rimanda al sito del registro
   function linkEsterno(url, testo) {
     return el("a", { href: url, target: "_blank", rel: "noopener" }, [testo, el("span", { class: "sr-only", text: " (si apre in una nuova scheda)" })]);
   }
 
-  function studiDi(pa, patIdx) {
-    return (STUDI && STUDI.principi[pa.chiave] && STUDI.principi[pa.chiave][pa.patologie[patIdx].patologia]) || null;
+  function codiciStudi(pa, patIdx) {
+    var perMalattia = STUDI && STUDI.principi[pa.chiave];
+    return (perMalattia && perMalattia[pa.patologie[patIdx].patologia]) || [];
   }
 
-  function nomeFasi(s) {
-    var n = s.fasi.filter(function (f) { return FASI[f]; }).map(function (f) { return FASI[f][0]; });
-    return n.length ? "Studio di fase " + n.join(" e ") : "Studio clinico";
-  }
-
-  function cardStudi(pa, patIdx, regione) {
-    var voce = studiDi(pa, patIdx);
-    var card = el("section", { class: "card card-studi", "aria-labelledby": "titolo-studi" }, [el("h2", { id: "titolo-studi", text: "Studi clinici" })]);
-    if (!voce) {
-      card.appendChild(el("p", { text: "In questo prototipo non abbiamo ancora cercato gli studi di questa terapia. Chiedi allo specialista se ce ne sono." }));
-      card.appendChild(el("p", { class: "fonte" }, ["Registri ufficiali, in inglese: ", linkEsterno("https://clinicaltrials.gov/", "ClinicalTrials.gov"), " e ", linkEsterno("https://euclinicaltrials.eu/", "registro europeo CTIS"), "."]));
-      return card;
-    }
-    var base = "#/" + pa.chiave + "/" + patIdx + "/" + encodeURIComponent(regione) + "/studio/";
-    [["aperti", "Reclutano in Italia"], ["risultati", "Fase 3 con risultati pubblicati"]].forEach(function (g) {
-      var ids = voce[g[0]], n = voce["n_" + g[0]], esclusi = voce["esclusi_" + g[0]];
-      card.appendChild(el("h3", { text: g[1] }));
-      if (ids.length) {
-        card.appendChild(el("ul", { class: "lista-studi" }, ids.map(function (id) {
-          var s = STUDI.studi[id];
-          return el("li", null, [el("a", { href: base + id }, [
-            el("b", { text: nomeFasi(s) }),
-            el("span", { text: STATI_STUDIO[s.stato] || "Stato non presente" }),
-            el("small", { text: id + (s.partecipanti ? " · " + s.partecipanti + " partecipanti" + (s.partecipanti_tipo === "ESTIMATED" ? " previsti" : "") : "") })
-          ])]);
-        })));
-        if (n > ids.length) card.appendChild(el("p", { class: "nota", text: "Sono i " + ids.length + " aggiornati più di recente su " + n + ". L'ordine non è una classifica." }));
-      } else if (!esclusi) {
-        card.appendChild(el("p", { class: "nota", text: "Al " + dataIt(STUDI.dati_registro) + " la nostra ricerca non ne trova." }));
-      }
-      if (esclusi) {
-        card.appendChild(el("p", { class: "nota", text: (esclusi === 1 ? "Nel registro c'è " + (ids.length ? "un altro studio" : "uno studio") + " che qui non mostriamo: può" : "Nel registro ci sono " + (ids.length ? "altri " : "") + esclusi + " studi che qui non mostriamo: possono") + " riguardare confronti tra trattamenti o dosaggi. Parlane con lo specialista." }));
-      }
-    });
-    card.appendChild(el("p", { class: "nota", text: pa.gruppo === "registro" ?
-      "Cerchiamo per principio attivo e malattia, senza distinguere lo stadio o le cure già fatte." :
-      "Cerchiamo solo per principio attivo: le liste AIFA consultate non distinguono la malattia." }));
-    card.appendChild(el("p", { class: "fonte" }, ["Fonte: ", linkEsterno("https://clinicaltrials.gov/", "ClinicalTrials.gov"), " (dati del registro al " + dataIt(STUDI.dati_registro) + ")"]));
-    return card;
-  }
-
-  function schermataStudio(pa, patIdx, regione, s) {
-    var pt = pa.patologie[patIdx];
-    var t = {};
-    pt.tappe.forEach(function (x) { t[x.id] = x; });
-    var strutture = (t.regione.per_regione[regione] || []).map(function (i) { return DATI.strutture[i]; })
-      .sort(function (a, b) { return a.localeCompare(b, "it"); });
-    preparaStampa(pa, pt, regione, strutture, mesiTra(t.ue.data, t.rimborso.data));
-    var indietro = "#/" + pa.chiave + "/" + patIdx + "/" + encodeURIComponent(regione);
-    hashProspetto = indietro + "/prospetto";
-    var scheda = "https://clinicaltrials.gov/study/" + s.nct;
-
-    schermata.innerHTML = "";
-    var colonna = el("div");
-    colonna.appendChild(passi(3));
-    colonna.appendChild(el("button", { type: "button", class: "btn-indietro", text: "← Torna alle tappe", onclick: function () { vai(indietro); } }));
-    colonna.appendChild(el("h1", { text: nomeFasi(s) + " su " + pa.principio_attivo.toLowerCase() }));
-    var malattia = s.condizioni.length ? s.condizioni.join(", ") : (pa.gruppo === "registro" ? maiuscolaIniziale(pt.patologia) : "");
-    colonna.appendChild(el("ul", { class: "riepilogo", "aria-label": "Lo studio in breve" }, [
-      malattia ? el("li", null, ["Malattia: ", el("b", { text: malattia })]) : null,
-      el("li", null, ["Stato: ", el("b", { text: STATI_STUDIO[s.stato] || "Dato non presente" })]),
-      el("li", null, ["Codice: ", el("b", { text: s.nct })])
-    ]));
-    colonna.appendChild(el("p", { class: "avviso-studio", text: "Questa pagina spiega com'è fatto lo studio. Non dice se puoi partecipare o se la terapia è adatta a te: parlane con il tuo specialista. In emergenza chiama il 112." }));
-
-    var testo = SPIEGATI && SPIEGATI.testi && SPIEGATI.testi[s.nct];
-    if (testo && (testo.rivisto === true || BOZZE)) {
-      colonna.appendChild(el("section", { class: "card card-primaria" }, [
-        testo.rivisto === true ? null : el("p", { class: "etichetta-bozza", text: "Bozza da rivedere" }),
-        el("h2", { text: "Che cosa voleva capire lo studio?" }),
-        el("p", { text: testo.obiettivo }),
-        el("p", { text: testo.misura }),
-        el("p", { class: "nota", text: "Testo in parole semplici basato sulla scheda ufficiale. Non descrive i risultati." })
-      ]));
-    }
-
-    function sezione(titolo, righe) {
-      var dl = el("dl", { class: "dati-studio" });
-      righe.forEach(function (r) {
-        if (!r || !r[1] || !r[1].length) return;
-        dl.appendChild(el("dt", { text: r[0] }));
-        [].concat(r[1]).forEach(function (x) { dl.appendChild(el("dd", null, [x])); });
-      });
-      if (!dl.children.length) return;
-      colonna.appendChild(el("h2", { text: titolo }));
-      colonna.appendChild(dl);
-    }
-
-    var chi = s.chi_cecita.map(function (x) { return CHI_NON_SA[x]; }).filter(Boolean);
-    sezione("Com'è fatto", [
-      ["Fase", s.fasi.filter(function (f) { return FASI[f]; }).map(function (f) { return "Fase " + FASI[f][0] + ". " + FASI[f][1]; })],
-      ["Scopo", SCOPI[s.scopo]],
-      ["Partecipanti", s.partecipanti ? s.partecipanti + (s.partecipanti_tipo === "ESTIMATED" ? " previsti" : "") : null],
-      ["Gruppi", [ASSEGNAZIONI[s.assegnazione]].concat(s.gruppi.map(function (g) { return CONTROLLI[g]; })).filter(Boolean)],
-      ["Chi conosce il trattamento", s.cecita === "NONE" ? "Lo studio è in aperto: il trattamento assegnato è noto." :
-        (chi.length ? "Non sanno quale trattamento è assegnato: " + chi.join(", ") + "." : null)]
-    ]);
-    sezione("A che punto è", [
-      ["Inizio" + (s.inizio_tipo === "ESTIMATED" ? " previsto" : ""), dataStudio(s.inizio)],
-      ["Fine" + (s.fine_tipo === "ESTIMATED" ? " prevista" : ""), dataStudio(s.fine)],
-      ["Risultati", s.risultati_dal ? ["Pubblicati nel registro il " + dataStudio(s.risultati_dal) + ". Chiedi allo specialista di spiegarteli."] : "Nel registro non risultano pubblicati."],
-      ["Ultimo aggiornamento della scheda", dataStudio(s.aggiornato)]
-    ]);
-
-    colonna.appendChild(el("h2", { text: "Dove si svolge in Italia" }));
-    if (s.citta.length) {
-      colonna.appendChild(el("ul", { class: "strutture" }, s.citta.map(function (c) {
-        return el("li", { text: c.citta + (c.recluta ? " · recluta" : s.stato === "RECRUITING" ? " · non risulta in reclutamento" : "") });
+  function cardStudi(pa, patIdx) {
+    var codici = codiciStudi(pa, patIdx);
+    var card = el("section", { class: "card", "aria-labelledby": "titolo-studi" }, [el("h2", { id: "titolo-studi", text: "Studi clinici" })]);
+    if (codici.length) {
+      card.appendChild(el("p", { text: codici.length === 1 ?
+        "Abbiamo trovato uno studio clinico collegato a questa terapia. Ecco il codice:" :
+        "Abbiamo trovato " + codici.length + " studi clinici collegati a questa terapia. Ecco i codici:" }));
+      card.appendChild(el("ul", { class: "codici-studi", "aria-label": "Codici degli studi clinici" }, codici.map(function (c) {
+        return el("li", { text: c });
       })));
-      colonna.appendChild(el("p", { class: "nota", text: "Sono le città indicate nel registro per tutta l'Italia, non solo per la tua regione." }));
+      card.appendChild(el("p", null, ["Per saperne di più apri ", linkEsterno("https://clinicaltrials.gov/", "ClinicalTrials.gov"),
+        ", un registro pubblico di studi clinici (in inglese), e cerca lì il codice."]));
+      card.appendChild(el("p", { class: "nota", text: "L'elenco può non essere completo e può comprendere studi già conclusi." }));
+      card.appendChild(el("p", { class: "nota", text: "Fonte dei codici: ClinicalTrials.gov, dati del registro al " + dataIt(STUDI.dati_registro) + "." }));
     } else {
-      colonna.appendChild(el("p", { text: "Nel registro non risultano sedi italiane per questo studio." }));
+      card.appendChild(el("p", { text: "Per questa terapia non abbiamo codici di studi clinici da mostrarti. Non vuol dire che non ce ne siano." }));
     }
-
-    colonna.appendChild(el("h2", { text: "Scheda ufficiale e fonte" }));
-    colonna.appendChild(el("p", null, [linkEsterno(scheda, "Apri la scheda completa su ClinicalTrials.gov"), " (in inglese)."]));
-    colonna.appendChild(el("p", { class: "fonte", text: "Fonte: ClinicalTrials.gov. Dati del registro al " + dataIt(STUDI.dati_registro) + ", scaricati il " + dataIt(STUDI.scaricato_il) + "." }));
-    colonna.appendChild(el("p", { class: "fonte", text: "Modifiche ai dati: abbiamo scelto alcuni campi, li abbiamo tradotti e spiegati in italiano. Delle sedi mostriamo solo le città italiane, con nomi uniformati e senza quelle incoerenti nella fonte. Non riportiamo titolo, promotore, altri trattamenti, criteri di partecipazione, contatti e contenuto dei risultati. Lo studio può comprendere anche altri trattamenti." }));
-
-    var laterale = el("div", { class: "laterale" }, [
-      el("div", { class: "card card-primaria" }, [
-        el("h2", { text: "Cosa chiedere al medico" }),
-        el("ul", null, [
-          el("li", { text: "Che cosa riguarda questo studio, in parole semplici?" }),
-          el("li", { text: "I risultati sono pubblicati? Me li può spiegare?" }),
-          el("li", { text: "Ci sono altri studi sulla mia malattia di cui parlare?" })
-        ])
-      ]),
-      el("div", { class: "card laterale-mobile-nascosto" }, [
-        el("h2", { text: "Prospetto per il medico" }),
-        el("p", { text: "Un foglio A4 con le tappe della terapia. Gli studi clinici non sono compresi: annota il codice " + s.nct + "." }),
-        pulsanteMedico(hashProspetto)
-      ])
-    ]);
-    schermata.appendChild(el("div", { class: "griglia griglia-timeline" }, [colonna, laterale]));
-    barraMedico.hidden = false;
-    annuncia(nomeFasi(s) + " su " + pa.principio_attivo + ", codice " + s.nct + ".");
-    focusTitolo();
+    card.appendChild(el("p", { class: "avviso-studio" }, [el("b", { text: "Non agire in autonomia." }),
+      " Chiedi sempre il parere del medico o dello specialista. L'app non dice se uno studio o una terapia va bene per te."]));
+    return card;
   }
 
   // ---------- Schermata 3: linea del tempo ----------
@@ -1008,7 +859,7 @@
         el("p", { text: "Un foglio A4 con le tappe, le strutture, le fonti e le domande per il colloquio. Da scaricare e portare con te." }),
         pulsanteMedico(hashProspetto)
       ]),
-      cardStudi(pa, patIdx, regione),
+      cardStudi(pa, patIdx),
       el("div", { class: "card card-primaria" }, [
         el("h2", { text: "Cosa chiedere al medico" }),
         el("ul", null, DOMANDE.map(function (d, i) {
@@ -1229,11 +1080,6 @@
     if (idx !== null && !(idx >= 0 && idx < pa.patologie.length)) idx = null;
     var regione = parti.length > 2 && DATI.regioni.indexOf(parti[2]) >= 0 ? parti[2] : null;
     if (idx !== null && regione && parti[3] === "prospetto") return schermataProspetto(pa, idx, regione);
-    if (idx !== null && regione && parti[3] === "studio") {
-      // Solo studi collegati a questa terapia e malattia; altrimenti si torna alle tappe
-      var voce = studiDi(pa, idx);
-      if (voce && voce.aperti.concat(voce.risultati).indexOf(parti[4]) >= 0) return schermataStudio(pa, idx, regione, STUDI.studi[parti[4]]);
-    }
     if (idx !== null && regione) return schermataTimeline(pa, idx, regione);
     return schermataScelta(pa, idx, regione);
   }
@@ -1246,14 +1092,13 @@
     return fetch(file, { cache: "no-cache" }).then(function (r) { return r.json(); });
   }
   function facoltativo(file) { return caricaJson(file).catch(function () { return null; }); }
-  Promise.all([caricaJson("data.json"), facoltativo("studi.json"), facoltativo("studi_spiegati.json")]).then(function (file) {
+  Promise.all([caricaJson("data.json"), facoltativo("studi.json")]).then(function (file) {
     var d = file[0];
     DATI = d;
     STUDI = file[1];
-    SPIEGATI = file[2];
     var fontiTesto = d.fonti.map(function (f) { return f.nome + " (" + dataIt(f.data) + ")"; }).join("; ");
     pieFonti.textContent = "Fonte dei dati: AIFA, Liste dei farmaci, licenza CC BY 4.0. Liste usate: " + fontiTesto + ". Pagina generata il " + dataIt(d.generato_il) + "." +
-      (STUDI ? " Studi clinici: ClinicalTrials.gov, dati del registro al " + dataIt(STUDI.dati_registro) + "." : "");
+      (STUDI ? " Codici degli studi clinici: ClinicalTrials.gov, dati del registro al " + dataIt(STUDI.dati_registro) + "." : "");
     instrada();
     guidaSeServe();
   }).catch(function () {

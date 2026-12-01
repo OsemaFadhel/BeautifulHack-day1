@@ -416,3 +416,5 @@ dump.rdb
 *.tgz
 *.rar
 *.7z
+
+rules.txt
