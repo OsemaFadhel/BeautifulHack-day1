@@ -1,0 +1,17 @@
+{
+  "name": "Dov'è la mia cura?",
+  "short_name": "La mia cura",
+  "description": "A che punto è il percorso pubblico di una nuova terapia e in quali strutture del Servizio sanitario della tua regione è prescrivibile. Dati aperti AIFA.",
+  "lang": "it",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0b5c5c",
+  "icons": [
+    { "src": "icone/icona-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icone/icona-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icone/icona-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icone/icona.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

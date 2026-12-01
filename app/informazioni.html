@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Come funziona - Dov'è la mia cura?</title>
+  <meta name="theme-color" content="#0066cc">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icone/icona.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="font/titillium.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .passi-cards { display: grid; gap: 1rem; margin: 1rem 0; }
+    @media (min-width: 48rem) { .passi-cards { grid-template-columns: repeat(3, 1fr); } }
+    .passo-card { border-top: 6px solid var(--primario); }
+    .passo-card .numero { display: inline-flex; align-items: center; justify-content: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--primario); color: #fff; font-weight: 700; font-size: 1.2rem; margin-bottom: 0.5rem; }
+    .esiti { display: grid; gap: 0.75rem; margin: 1rem 0; }
+    @media (min-width: 48rem) { .esiti { grid-template-columns: repeat(3, 1fr); } }
+    .esito { border-radius: var(--raggio); padding: 1rem; border: 2px solid var(--bordo-chiaro); }
+    .esito .stato { display: inline-block; font-size: 0.85rem; font-weight: 700; text-transform: uppercase; padding: 0.15rem 0.6rem; border-radius: var(--raggio); margin-bottom: 0.4rem; }
+    .esito-fatto .stato { background: var(--successo-chiaro); color: #00573a; }
+    .esito-superata .stato { background: #fff; color: #00573a; border: 2px solid var(--successo); }
+    .esito-corso .stato { background: var(--avviso-chiaro); color: #7a4a00; }
+    .esito-no .stato { background: var(--neutro-chiaro); color: var(--titolo); }
+    .video-anteprima { display: flex; gap: 1rem; align-items: center; background: var(--titolo); color: #fff; border-radius: var(--raggio); padding: 1rem 1.25rem; margin: 1rem 0; flex-wrap: wrap; }
+    .video-anteprima p { margin: 0; flex: 1 1 16rem; }
+    .video-anteprima .btn { background: #fff; color: var(--titolo); border-color: #fff; }
+    details.domanda { border: 1px solid var(--bordo-chiaro); border-radius: var(--raggio); padding: 0 1rem; margin: 0.5rem 0; }
+    details.domanda summary { font-weight: 600; color: var(--titolo); padding: 0.8rem 0; min-height: 2.75rem; }
+    details.domanda p { margin: 0.25rem 0 0.9rem; }
+    .fonti-tab { width: 100%; border-collapse: collapse; font-size: 0.95rem; margin: 0.5rem 0 1rem; }
+    .fonti-tab th, .fonti-tab td { text-align: left; padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--bordo-chiaro); vertical-align: top; }
+    .fonti-tab th { color: var(--titolo); }
+  </style>
+</head>
+<body>
+  <a class="salta" href="#contenuto">Vai al contenuto principale</a>
+  <header>
+    <div class="it-header-slim">
+      <div class="contenitore">
+        <span class="etichetta-proto">Prototipo non commerciale · Beautiful Hack 2026</span>
+        <ul class="strumenti"><li><a href="video.html">Guarda il video</a></li><li><a href="index.html">Torna alla ricerca</a></li></ul>
+      </div>
+    </div>
+    <div class="it-header-center">
+      <div class="contenitore">
+        <a href="index.html" class="marchio">
+          <svg class="logo" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+            <rect x="2" y="2" width="44" height="44" rx="12" fill="#fff"/>
+            <circle cx="24" cy="24" r="13" fill="none" stroke="#0066cc" stroke-width="4"/>
+            <path d="M16.5 24.5 22 30 32 18.5" fill="none" stroke="#0066cc" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span><span class="nome">Dov'è la mia cura?</span><span class="tagline">Come funziona, cosa trovi, cosa non fa</span></span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenuto" class="contenuto" tabindex="-1">
+    <div class="contenitore">
+      <h1>Come funziona</h1>
+      <p class="intro">Quando una terapia viene approvata, non è detto che sia già disponibile: tra l'approvazione e la prima prescrizione possono passare mesi, a volte anni. Qui vedi a che punto è il percorso del tuo farmaco e dove, nella tua regione, può essere prescritto.</p>
+
+      <div class="video-anteprima">
+        <p><b>Preferisci guardare?</b> Il video racconta tutto in due minuti, con le didascalie.</p>
+        <a href="video.html" class="btn">Guarda il video</a>
+      </div>
+
+      <h2>Tre passi</h2>
+      <div class="passi-cards">
+        <div class="card passo-card">
+          <span class="numero" aria-hidden="true">1</span>
+          <h3>Cerca la terapia</h3>
+          <p>Scrivi il nome del principio attivo, quello che leggi sulla prescrizione, oppure la malattia. I nomi commerciali non servono.</p>
+        </div>
+        <div class="card passo-card">
+          <span class="numero" aria-hidden="true">2</span>
+          <h3>Scegli malattia e regione</h3>
+          <p>Lo stesso farmaco può essere rimborsato per più malattie, con tempi diversi. La regione la scegli tu da un elenco, senza GPS.</p>
+        </div>
+        <div class="card passo-card">
+          <span class="numero" aria-hidden="true">3</span>
+          <h3>Leggi le tappe</h3>
+          <p>Quattro tappe, ognuna con la sua data e la fonte. Alla fine scarichi un foglio da portare al medico.</p>
+        </div>
+      </div>
+
+      <h2>Le quattro tappe</h2>
+      <ol class="timeline" aria-label="Le quattro tappe">
+        <li class="tappa fatto"><span class="pallino" aria-hidden="true">1</span><h3>Approvato in Europa</h3><p class="spiega">L'Europa dà il via libera: la Commissione europea autorizza il farmaco dopo il parere dell'Agenzia europea dei medicinali (EMA). Da quella data può essere venduto nei Paesi dell'Unione. Il rimborso in Italia è un passo a parte.</p></li>
+        <li class="tappa fatto"><span class="pallino" aria-hidden="true">2</span><h3>Arrivato in Italia, rimborso non ancora deciso</h3><p class="spiega">AIFA, l'Agenzia italiana del farmaco, inserisce il farmaco nella classe C(nn): è la classe dei farmaci autorizzati in Italia per cui, alla data del provvedimento, il rimborso non è ancora deciso.</p></li>
+        <li class="tappa fatto"><span class="pallino" aria-hidden="true">3</span><h3>Rimborsato dal Servizio sanitario nazionale</h3><p class="spiega">Da qui il Servizio sanitario paga la terapia per una malattia precisa. Per molti farmaci nuovi lo specialista la prescrive compilando un registro di monitoraggio.</p></li>
+        <li class="tappa fatto"><span class="pallino" aria-hidden="true">4</span><h3>Prescrivibile nella tua regione</h3><p class="spiega">Non tutti gli ospedali possono prescriverla: solo le strutture abilitate al registro. Ti mostriamo quelle della tua regione e, se non ce ne sono, quelle delle regioni vicine.</p></li>
+      </ol>
+
+      <h2>Come leggere lo stato di una tappa</h2>
+      <div class="esiti">
+        <div class="esito esito-fatto"><span class="stato">Fatto</span><p>Questa tappa è stata superata, e la lista ufficiale ci dice quando.</p></div>
+        <div class="esito esito-superata"><span class="stato">Superata · data non presente</span><p>Il farmaco è già rimborsato, quindi questa tappa è stata superata per forza. La data però non compare nelle liste che consultiamo.</p></div>
+        <div class="esito esito-corso"><span class="stato">In corso</span><p>Il farmaco è autorizzato, ma nelle liste dei rimborsati non compare ancora. Ti diciamo a quale data lo abbiamo controllato, non il perché.</p></div>
+        <div class="esito esito-no"><span class="stato">Non ancora</span><p>Questa tappa non è ancora iniziata: per esempio le strutture vengono abilitate solo dopo la decisione sul rimborso.</p></div>
+        <div class="esito esito-no"><span class="stato">Dato non presente</span><p>Non sappiamo se questa tappa è stata superata: le liste che consultiamo non lo dicono. Chiedilo allo specialista.</p></div>
+      </div>
+
+      <div class="griglia griglia-timeline">
+        <div>
+          <h2>Domande frequenti</h2>
+          <details class="domanda"><summary>Conosco solo il nome commerciale. Che cosa scrivo?</summary><p>Il principio attivo, cioè il nome della sostanza. Lo trovi sulla prescrizione o sul foglietto illustrativo; se non lo trovi, il farmacista te lo dice in un attimo. Qui i nomi commerciali non compaiono mai.</p></details>
+          <details class="domanda"><summary>Nella mia regione non ci sono strutture. Cosa vuol dire?</summary><p>Che alla data della lista AIFA nessuna struttura della tua regione risulta abilitata a prescrivere con il registro. Le regioni si muovono con tempi diversi: ti mostriamo quelle vicine che hanno già strutture abilitate, e il tuo specialista sa come orientarti.</p></details>
+          <details class="domanda"><summary>Il mio farmaco è "in attesa". Posso fare qualcosa?</summary><p>Ti diciamo solo quello che le liste dicono: alla data indicata il rimborso non risulta ancora. Non sappiamo il perché e non lo inventiamo. La persona giusta a cui chiedere a che punto è la pratica è il tuo specialista.</p></details>
+          <details class="domanda"><summary>Perché non trovo la mia malattia?</summary><p>Perché la malattia è indicata solo per i farmaci con registro di monitoraggio. Per gli altri mostriamo le indicazioni autorizzate nel loro insieme, senza distinguerle.</p></details>
+          <details class="domanda"><summary>I dati sono aggiornati?</summary><p>Ogni tappa riporta la data della lista AIFA da cui viene. In fondo alla pagina trovi la data in cui abbiamo rigenerato tutti i dati.</p></details>
+          <details class="domanda"><summary>Quali studi clinici mostrate?</summary><p>Quelli che reclutano in almeno una sede italiana e quelli di fase 3 con risultati pubblicati, da ClinicalTrials.gov: al massimo tre per gruppo, dal più aggiornato. Non è una classifica. Per ora li abbiamo cercati solo per alcune terapie e malattie. Non mostriamo gli studi che possono riguardare confronti tra trattamenti o dosaggi: quando ci sono, ti diciamo quanti sono. La selezione è automatica e può sbagliare: parlane con lo specialista.</p></details>
+          <details class="domanda"><summary>Posso partecipare a uno studio?</summary><p>L'app non può dirtelo e non mostra i criteri di partecipazione. Annota il codice dello studio e parlane con il tuo specialista.</p></details>
+          <details class="domanda"><summary>Che cosa sapete di me?</summary><p>Niente. Non c'è un accesso, non usiamo la posizione e non registriamo le ricerche. L'app funziona anche senza rete, proprio perché tutto resta sul tuo telefono.</p></details>
+        </div>
+        <div>
+          <div class="card card-primaria">
+            <h2>Che cosa non fa</h2>
+            <ul>
+              <li>Non ti dice se una terapia è adatta a te: questo lo decide il medico, con te.</li>
+              <li>Non confronta farmaci, non suggerisce terapie, non parla di dosaggi.</li>
+              <li>Non mostra nomi commerciali, prezzi o dove comprare.</li>
+              <li>Non spiega perché una tappa è ferma: riporta le date ufficiali, senza interpretarle.</li>
+              <li>Non raccoglie nulla su di te.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h2>Accessibilità</h2>
+            <ul>
+              <li>Testo ingrandibile con i pulsanti "A" in alto.</li>
+              <li>Uso completo da tastiera: Tab, frecce nei suggerimenti, Invio.</li>
+              <li>Titoli, elenchi e cambi di schermata annunciati dai lettori di schermo.</li>
+              <li>Rispetta contrasto elevato e riduzione delle animazioni del sistema.</li>
+              <li>Prospetto in PDF A4, leggibile anche in bianco e nero.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <h2>Le fonti</h2>
+      <p>Le tappe e le strutture vengono dalle <a href="https://www.aifa.gov.it/liste-dei-farmaci" target="_blank" rel="noopener">Liste dei farmaci di AIFA</a>, licenza CC BY 4.0. Gli studi clinici vengono da <a href="https://clinicaltrials.gov/" target="_blank" rel="noopener">ClinicalTrials.gov</a>: la data dei dati e le modifiche fatte sono indicate nella pagina di ogni studio.</p>
+      <table class="fonti-tab">
+        <thead><tr><th>Lista</th><th>Che cosa dà</th></tr></thead>
+        <tbody>
+          <tr><td>Farmaci valutati per la classe C(nn)</td><td>Date della decisione europea e dell'arrivo in Italia (tappe 1 e 2)</td></tr>
+          <tr><td>Registri e piani terapeutici attivi</td><td>Data del rimborso con registro e malattia (tappa 3)</td></tr>
+          <tr><td>Classe A e Classe H per principio attivo</td><td>Rimborso senza registro (tappa 3)</td></tr>
+          <tr><td>Strutture abilitate per regione</td><td>Elenco delle strutture del Servizio sanitario (tappa 4)</td></tr>
+          <tr><td>Registro ClinicalTrials.gov</td><td>Fase, stato, organizzazione, date e città italiane degli studi clinici</td></tr>
+        </tbody>
+      </table>
+      <p><a href="index.html" class="btn btn-pieno">Cerca una terapia</a></p>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <div class="contenitore">
+      <p class="avviso"><strong>Queste informazioni non sostituiscono il medico.</strong> In emergenza chiama il 112.</p>
+      <p>Fonte dei dati: AIFA, Liste dei farmaci (licenza CC BY 4.0); studi clinici: ClinicalTrials.gov. Prototipo non commerciale per la challenge "Ultimo Miglio" di Beautiful Hack 2026. Codice: PolyForm Noncommercial 1.0.0. Testi e grafiche: CC BY-NC 4.0.</p>
+    </div>
+  </footer>
+</body>
+</html>

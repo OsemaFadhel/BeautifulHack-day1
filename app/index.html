@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dov'è la mia cura?</title>
+  <meta name="description" content="A che punto è il percorso pubblico di una nuova terapia e in quali strutture del Servizio sanitario nazionale della tua regione è prescrivibile. Dati aperti AIFA.">
+  <meta name="theme-color" content="#0066cc">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icone/icona.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icone/icona-192.png">
+  <link rel="preload" href="font/titillium-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="font/titillium-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="font/titillium.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="salta" href="#contenuto">Vai al contenuto principale</a>
+
+  <header>
+    <div class="it-header-slim">
+      <div class="contenitore">
+        <span class="etichetta-proto">Prototipo non commerciale · Beautiful Hack 2026</span>
+        <ul class="strumenti" aria-label="Strumenti di accessibilità e informazioni">
+          <li><span id="testo-etichetta" class="sr-only">Dimensione del testo</span>
+            <button type="button" class="btn-testo" id="testo-normale" aria-pressed="true" aria-describedby="testo-etichetta">A<span class="sr-only"> normale</span></button>
+            <button type="button" class="btn-testo" id="testo-grande" aria-pressed="false" aria-describedby="testo-etichetta" style="font-size:1.1em">A<span class="sr-only"> grande</span></button>
+            <button type="button" class="btn-testo" id="testo-enorme" aria-pressed="false" aria-describedby="testo-etichetta" style="font-size:1.25em">A<span class="sr-only"> molto grande</span></button>
+          </li>
+          <li><button type="button" class="btn-testo" id="apri-guida" aria-haspopup="dialog">Guida</button></li>
+          <li><a href="informazioni.html">Come funziona</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="it-header-center">
+      <div class="contenitore">
+        <a href="#/" class="marchio">
+          <svg class="logo" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+            <rect x="2" y="2" width="44" height="44" rx="12" fill="#fff"/>
+            <circle cx="24" cy="24" r="13" fill="none" stroke="#0066cc" stroke-width="4"/>
+            <path d="M16.5 24.5 22 30 32 18.5" fill="none" stroke="#0066cc" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>
+            <span class="nome">Dov'è la mia cura?</span>
+            <span class="tagline">Capire a che punto è la tua terapia, con i dati ufficiali</span>
+          </span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenuto" class="contenuto" tabindex="-1">
+    <div class="contenitore">
+      <!-- Le schermate sono riempite da app.js -->
+      <div id="schermata"></div>
+      <p id="annuncio" class="sr-only" aria-live="polite" aria-atomic="true"></p>
+    </div>
+  </main>
+
+  <div class="barra-medico" id="barra-medico" hidden>
+    <button type="button" class="btn btn-pieno btn-medico">
+      Da portare al tuo medico
+      <span class="btn-sotto">prospetto stampabile con tappe e fonti</span>
+    </button>
+  </div>
+
+  <footer class="pie">
+    <div class="contenitore">
+      <p class="avviso"><strong>Queste informazioni non sostituiscono il medico.</strong> In emergenza chiama il 112.</p>
+      <p id="pie-fonti">Fonte dei dati: AIFA, Liste dei farmaci (licenza CC BY 4.0).</p>
+      <p>
+        Prototipo non commerciale realizzato per la challenge "Ultimo Miglio" di Beautiful Hack 2026.
+        Codice: PolyForm Noncommercial 1.0.0. Testi e grafiche: CC BY-NC 4.0.
+        Interfaccia ispirata alle linee guida di Designers Italia.
+        <a href="informazioni.html">Come funziona e limiti</a> · <a href="video.html">Guarda il video</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Guida in tre passi: si apre da sola alla prima visita da telefono, o dal pulsante "Guida" -->
+  <div class="guida-sfondo" id="guida" hidden>
+    <div class="guida" role="dialog" aria-modal="true" aria-labelledby="guida-titolo" tabindex="-1">
+      <p class="guida-dove" id="guida-dove" aria-live="polite">Introduzione</p>
+      <div class="guida-pagine">
+        <!-- Passo 0: che cosa faremo -->
+        <section class="guida-pagina" data-pagina="0">
+          <h2 id="guida-titolo">A che punto è la tua terapia? Te lo mostriamo in tre passi</h2>
+          <p>Senza registrarti e senza lasciare dati personali.</p>
+          <ol class="guida-passi">
+            <li><span class="guida-n" aria-hidden="true">1</span><span><b>Cerchi la terapia</b> con il nome del principio attivo o della malattia.</span></li>
+            <li><span class="guida-n" aria-hidden="true">2</span><span><b>Scegli la malattia e la regione</b> in cui vivi.</span></li>
+            <li><span class="guida-n" aria-hidden="true">3</span><span><b>Leggi le tappe</b> e scarichi un foglio da portare al medico.</span></li>
+          </ol>
+        </section>
+        <section class="guida-pagina" data-pagina="1" hidden>
+          <p class="guida-grande" aria-hidden="true">1</p>
+          <h2>Cerca la terapia</h2>
+          <p>Scrivi il <b>principio attivo</b>: è il nome della sostanza, lo trovi sulla prescrizione o sul foglietto. Se non lo ricordi, scrivi la malattia.</p>
+          <p class="nota">Non usiamo i nomi commerciali. Se conosci solo quello, il farmacista può dirti il principio attivo.</p>
+        </section>
+        <section class="guida-pagina" data-pagina="2" hidden>
+          <p class="guida-grande" aria-hidden="true">2</p>
+          <h2>Scegli malattia e regione</h2>
+          <p>Lo stesso farmaco può essere rimborsato per più malattie, con tempi diversi. Scegli la tua, poi la <b>regione</b> in cui vivi.</p>
+          <p class="nota">Niente GPS, niente salvataggi: la regione la scegli tu da un elenco.</p>
+        </section>
+        <section class="guida-pagina" data-pagina="3" hidden>
+          <p class="guida-grande" aria-hidden="true">3</p>
+          <h2>Leggi le tappe</h2>
+          <p>Vedrai quattro tappe, ognuna con la sua data e la fonte: Europa, Italia, rimborso, strutture nella tua regione. Con <b>Da portare al tuo medico</b> scarichi un foglio con tutto.</p>
+          <p class="nota">Non sostituiamo il medico. In emergenza chiama il 112.</p>
+        </section>
+      </div>
+      <div class="guida-punti" aria-hidden="true"><span class="attivo"></span><span></span><span></span><span></span></div>
+      <div class="azioni">
+        <button type="button" class="btn" id="guida-indietro" hidden>Indietro</button>
+        <button type="button" class="btn btn-pieno" id="guida-avanti">Avanti</button>
+        <button type="button" class="btn-indietro" id="guida-chiudi">Salta la guida</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Prospetto per il medico: visibile solo in stampa -->
+  <section id="stampa" class="stampa" aria-hidden="true"></section>
+
+  <script src="pdf.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
