@@ -171,8 +171,6 @@ $RECYCLE.BIN/
 .nfs*
 .fuse_hidden*
 
-
-build/
 dist/
 out/
 target/

@@ -1,0 +1,31 @@
+{
+  "_nota": "Tabella curata a mano: nomi AIFA (italiano) -> termini del registro (inglese). Va rivista dal team. Cio' che non e' qui NON viene cercato e l'app lo dichiara.",
+  "molecole": {
+    "donanemab": ["donanemab"],
+    "asfotasealfa": ["asfotase alfa"],
+    "nusinersen": ["nusinersen"],
+    "ipilimumab": ["ipilimumab"],
+    "nivolumab": ["nivolumab"]
+  },
+  "malattie": {
+    "INDICAZIONI AUTORIZZATE (NON DISTINTE NELLE LISTE CONSULTATE)": null,
+    "IPOFOSFATASIA": ["hypophosphatasia"],
+    "ATROFIA MUSCOLARE SPINALE": ["spinal muscular atrophy", "muscular atrophy spinal"],
+    "CARCINOMA DEL COLON RETTO": ["colorectal", "colon cancer", "rectal cancer"],
+    "CARCINOMA DEL COLON-RETTO": ["colorectal", "colon cancer", "rectal cancer"],
+    "CARCINOMA POLMONARE NON A PICCOLE CELLULE": ["non small cell lung", "nsclc"],
+    "CARCINOMA RENALE": ["renal cell", "kidney cancer", "renal cancer"],
+    "MELANOMA METASTATICO": ["melanoma"],
+    "MELANOMA ADIUVANTE": ["melanoma"],
+    "MESOTELIOMA MALIGNO DELLA PLEURA": ["mesothelioma"],
+    "ADENOCARCINOMA DELLO STOMACO, GIUNZIONE ED ESOFAGO": ["gastric cancer", "gastric adenocarcinoma", "stomach cancer", "gastroesophageal junction", "gastro esophageal junction", "esophageal adenocarcinoma"],
+    "CARCINOMA A CELLULE SQUAMOSE DI TESTA E COLLO": ["head and neck"],
+    "CARCINOMA SQUAMOSO DELL'ESOFAGO": ["esophageal squamous", "oesophageal squamous", "escc"],
+    "CARCINOMA UROTELIALE": ["urothelial", "bladder cancer", "transitional cell"],
+    "LINFOMA DI HODGKIN": ["hodgkin"]
+  },
+  "condizioni_it": {
+    "alzheimer disease": "Malattia di Alzheimer",
+    "alzheimer s disease": "Malattia di Alzheimer"
+  }
+}
