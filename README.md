@@ -1,1 +1,3 @@
 # BeautifulHack-day1
+
+Cum Cura: portale web progettato con tecnologie open source che mostra all'utente, a partire dai dati aperti AIFA, a che punto è l'iter di approvazione di una terapia, dall'europea alle strutture della regione di residenza. Il portale e permette di produrre un prospetto in formato PDF che indica lo stato dell'iter di approvazione del principio attivo. Lo scopo del progetto è costruire o rafforzare rapporto medico-paziente
